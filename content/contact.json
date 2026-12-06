@@ -1,0 +1,34 @@
+{
+  "title": "Contact | BPM Finder",
+  "description": "Write about a tempo or key reading, suggest a track prep feature, or ask about billing or privacy.",
+  "h1": "Contact BPM Finder",
+  "heroText": "Use the form to send a question or report a problem with a track check.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "tool-feedback",
+      "title": "Track Checks and Ideas",
+      "body": "For a wrong reading, include your browser, file format, the time range, the result you got and what you expected. For a feature request, describe the step in set prep that you’re trying to finish."
+    },
+    {
+      "id": "account-questions",
+      "title": "Billing and Privacy",
+      "body": "For billing, include the receipt reference and charge date. For a privacy or deletion request, say which data the request concerns."
+    },
+    {
+      "id": "support-scope",
+      "title": "Scope of Support",
+      "body": "We can help with readings from the tool. We can’t identify a track by name or obtain permission to use a recording for you."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ContactPage",
+        "url": "https://site.example/contact/",
+        "name": "Contact BPM Finder"
+      }
+    ]
+  }
+}

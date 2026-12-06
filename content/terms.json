@@ -1,0 +1,39 @@
+{
+  "title": "Terms of Use | BPM Finder",
+  "description": "Read the conditions for analyzing audio with BPM Finder, including recording rights and the limits of tempo and key estimates.",
+  "h1": "Terms of Use",
+  "heroText": "These terms apply when you use BPM Finder to check a recording.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "permitted-use",
+      "title": "Use of Recordings",
+      "body": "Choose audio you have the right to use and comply with applicable law. Analyzing a recording gives you no right to publish or distribute it."
+    },
+    {
+      "id": "estimates",
+      "title": "Estimates and Compatibility",
+      "body": "Tempo and key readings are estimates that you should check by listening. Results depend on the recording and whether your browser can decode it."
+    },
+    {
+      "id": "liability",
+      "title": "Service and Liability",
+      "body": "The service is provided as available. To the extent permitted by law, the operator is not liable for indirect losses arising from use of the service."
+    },
+    {
+      "id": "operator",
+      "title": "Operator and Access",
+      "body": "BPM Finder is an independent site run by its owner and is unaffiliated with any brands it mentions. We may restrict access for unlawful use or a material breach of these terms."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "url": "https://site.example/terms/",
+        "name": "Terms of Use"
+      }
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "BPM Finder",
+  "short_name": "BPM Finder",
+  "description": "Estimate BPM and key from audio, listen to a passage, and copy the confirmed reading with its time range.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#092f36",
+  "theme_color": "#092f36",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

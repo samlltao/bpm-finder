@@ -1,0 +1,55 @@
+{
+  "title": "Privacy Policy | BPM Finder",
+  "description": "See how BPM Finder handles audio, usage counts, connection logs and the information you send through the contact form.",
+  "h1": "Privacy Policy",
+  "heroText": "This policy covers the track checker and the information you share when you contact BPM Finder.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "audio",
+      "title": "Your Audio",
+      "body": "The track checker processes audio and its estimates in your browser. Leaving or resetting the page clears the working data held in page memory."
+    },
+    {
+      "id": "saved-readings",
+      "title": "Readings You Save",
+      "body": "Readings you save locally stay in that browser. If you choose to save a reading to Plus, it is stored with your account so you can reopen it on another device."
+    },
+    {
+      "id": "usage",
+      "title": "Usage and Connections",
+      "body": "BPM Finder counts visits and tool actions in aggregate without cookies or device identifiers. The hosting provider handles basic connection logs for site operation.",
+      "items": [
+        {
+          "title": "Retention",
+          "body": "Usage counts are kept as needed to operate the service. Connection log retention depends on the hosting configuration."
+        }
+      ]
+    },
+    {
+      "id": "subscriptions",
+      "title": "Subscriptions and Payments",
+      "body": "Stripe processes payment details through its hosted checkout. BPM Finder uses account and subscription status to provide access to paid features."
+    },
+    {
+      "id": "messages",
+      "title": "Messages and Requests",
+      "body": "We keep the message and reply details you send so we can respond. Use the [contact form](/contact/) to request access, correction or deletion where applicable."
+    },
+    {
+      "id": "changes",
+      "title": "Policy Changes",
+      "body": "We update this policy before introducing a new use of personal information."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "url": "https://site.example/privacy/",
+        "name": "Privacy Policy"
+      }
+    ]
+  }
+}

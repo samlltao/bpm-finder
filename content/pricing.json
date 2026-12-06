@@ -1,0 +1,163 @@
+{
+  "title": "Pricing | BPM Finder",
+  "description": "Choose a plan for occasional track checks or for keeping readings and exporting batches across sessions.",
+  "h1": "Plans for Track Prep",
+  "heroText": "Choose a plan for a track you’re checking today or for sets you prepare and revisit regularly.",
+  "ctas": [
+    {
+      "label": "Choose monthly Plus",
+      "href": "/pricing/",
+      "primary": true,
+      "action": "checkout",
+      "product": "plus",
+      "provider": "stripe"
+    },
+    {
+      "label": "Choose yearly Plus",
+      "href": "/pricing/",
+      "primary": true,
+      "action": "checkout",
+      "product": "plus-year",
+      "provider": "stripe"
+    },
+    {
+      "label": "Check a track free",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Choose Your Plan",
+      "body": "On Plus, reopen your saved readings across devices and export whole batches.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "$0. For an occasional track check. Analyze in your browser, listen, confirm a tempo, and copy its time range."
+        },
+        {
+          "title": "Plus",
+          "body": "For weekly set prep. $5/mo. Recommended."
+        },
+        {
+          "title": "Plus",
+          "body": "For year-round set prep. $4.17/mo · save 17% · billed $50 yearly."
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "title": "Compare Plan Limits",
+      "body": "Plus has the same allowances on either billing schedule.",
+      "table": {
+        "columns": [
+          "Feature",
+          "Free",
+          "Plus"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Saved readings",
+              "One in this browser",
+              "3,000 in your account"
+            ],
+            "recordKey": "saved-readings",
+            "observedAt": "2026-12-06T11:06:51.223Z"
+          },
+          {
+            "cells": [
+              "Files per batch",
+              "1",
+              "500"
+            ],
+            "recordKey": "files-per-batch",
+            "observedAt": "2026-12-06T11:06:51.223Z"
+          },
+          {
+            "cells": [
+              "Batch exports per month",
+              "0",
+              "300"
+            ],
+            "recordKey": "batch-exports-per-month",
+            "observedAt": "2026-12-06T11:06:51.223Z"
+          }
+        ],
+        "lastCheckedAt": "2026-12-06"
+      }
+    },
+    {
+      "id": "checkout-trust",
+      "title": "Checkout",
+      "body": "Secure checkout. Cancel anytime."
+    }
+  ],
+  "faq": [
+    {
+      "question": "When will my subscription renew?",
+      "answer": "It renews at the end of each paid billing period unless you cancel before renewal."
+    },
+    {
+      "question": "When does access end if I cancel?",
+      "answer": "Your plan stays active through the end of the period you’ve paid for."
+    },
+    {
+      "question": "Where will I see any tax?",
+      "answer": "The hosted checkout shows any tax before you pay."
+    },
+    {
+      "question": "How do I ask about a refund?",
+      "answer": "Use the [billing contact form](/contact/) with your receipt reference and the reason for your request."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "url": "https://site.example/pricing/",
+        "name": "Pricing | BPM Finder"
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://site.example/pricing/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "When will my subscription renew?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It renews at the end of each paid billing period unless you cancel before renewal."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When does access end if I cancel?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Your plan stays active through the end of the period you’ve paid for."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where will I see any tax?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The hosted checkout shows any tax before you pay."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I ask about a refund?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use the <a href=\"https://site.example/contact/\">billing contact form</a> with your receipt reference and the reason for your request."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
