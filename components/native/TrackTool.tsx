@@ -120,7 +120,7 @@ export function TrackTool({ t }: { t: UiStrings }) {
     catch { setNotice(t.toolCopyManually); }
   }
 
-  return <form id="tool" className="instrument" data-capability="local-track-reading" data-operation="tool-spec" data-state={state} onSubmit={event => { event.preventDefault(); void run(); }} noValidate>
+  return <form id="tool" className="instrument" data-capability="local-track-reading" data-operation="tool-spec" data-state={state === 'done' ? 'success' : state} onSubmit={event => { event.preventDefault(); void run(); }} noValidate>
     <div className={`upload-bay${dragging ? ' drag-over' : ''}`} onDragOver={event => { event.preventDefault(); setDragging(true); }} onDragLeave={() => setDragging(false)} onDrop={event => { event.preventDefault(); setDragging(false); if (event.dataTransfer.files[0]) { if (picker.current) picker.current.value = ''; choose(event.dataTransfer.files[0]); } }}>
       <label htmlFor="audio-file">{t.toolChoose}</label>
       <input id="audio-file" name="audio-file" type="file" ref={picker} accept="audio/*,.wav,.mp3,.m4a,.flac,.ogg" data-tool-input="audio-file" onChange={event => choose(event.currentTarget.files?.[0])} />

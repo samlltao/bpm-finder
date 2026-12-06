@@ -43,6 +43,7 @@ const primary = {
   toolMajor: "major",
   toolMinor: "minor",
   toolPulse: "Changes in the pulse of the analyzed passage",
+  homeReviewed: "Last reviewed",
   homeQuestions: "Questions",
   homeReturn: "Analyze a track",
   mainNavigation: "Main navigation",

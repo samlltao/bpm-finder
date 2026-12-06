@@ -47,3 +47,17 @@
   --radius-panel: var(--radius);
   --radius-control: var(--radius-control);
 }
+
+.page-intro { padding-block: clamp(36px, 7vw, 88px) 28px; }
+.page-intro p, .pricing-section > p, .pricing-section article p { max-inline-size: 72ch; }
+.price-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-block-start: 24px; }
+.price-options article { background: color-mix(in srgb, currentColor 6%, transparent); border-radius: 12px; padding: 22px; }
+.plan-table { overflow-x: auto; margin-block-start: 24px; }
+.plan-table table { width: 100%; border-collapse: collapse; text-align: left; font-variant-numeric: tabular-nums; }
+.plan-table :is(th,td) { padding: 12px; border-block-end: 1px solid currentColor; }
+.plan-table thead { background: color-mix(in srgb, currentColor 8%, transparent); }
+.checked-date { margin-block-start: 12px; }
+@media (max-width: 700px) { .price-options { grid-template-columns: minmax(0, 1fr); } .plan-table :is(th,td) { padding: 10px 6px; } }
+
+.home-close .button, #close .button { margin-top: 16px; }
+#close .tool-hint { margin-top: 8px; }

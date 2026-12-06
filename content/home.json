@@ -19,61 +19,62 @@
     {
       "id": "how-it-works",
       "title": "How to Count",
-      "body": "Music tempo is measured in beats per minute. A beat is the recurring pulse you tap along to, as [Open Music Theory explains](https://viva.pressbooks.pub/openmusictheory/chapter/simple-meter/).",
+      "body": "Tempo is measured in beats per minute (BPM). Count the steady pulse you would tap your foot to, not every note or drum hit. [Open Music Theory’s guide to simple meter](https://viva.pressbooks.pub/openmusictheory/chapter/simple-meter/) shows how several notes can fit into a single beat.",
       "steps": [
         {
           "title": "Start where you’ll mix",
-          "body": "Use the recording you plan to play. Start with the part where the next track will come in, since an intro can be easier to count than the passage that actually overlaps."
+          "body": "Choose the actual edit you plan to play. Leave Start (seconds) at zero to check the opening, or enter the position of your cue and choose Analyze track. For a cue at 1:15, enter 75. BPM Finder checks up to 30 seconds from that point, or to the end of the file if less remains. Check the time range beside the result before you use it in your notes."
         },
         {
           "title": "Count against the accents",
-          "body": "Try the original reading first. At 140 BPM, half time gives 70 and double time gives 280. Listen for the count that lands on the accents you want to line up."
+          "body": "Choose Play passage to hear the section that produced the estimate. Try Original-time first. At 140 BPM, Half-time shows 70 and Double-time shows 280. Those settings change the count, not the playback speed or the key. If the hi-hat moves twice as fast as the beat you want to mix on, try the slower count and listen for the accents that repeat. Choose Confirm and copy reading once the count fits."
         }
       ]
     },
     {
       "id": "limits",
       "title": "When the Beat Drifts",
-      "body": "A single tempo estimate can be misleading when a live drummer speeds up or the track changes pace. Compare a short stretch near your cue with one later in the overlap.",
+      "body": "A tempo estimate describes the selected passage, not a beat grid for the whole song. A live drummer can speed up slightly between a verse and a chorus; an edit can change tempo at a cut. To check for drift, analyze a passage at the beginning of the planned overlap, then change the start time and analyze a passage closer to its end. If the two counts differ, listen to each passage before deciding whether one tempo will work for the transition.",
       "items": [
         {
           "title": "Sparse openings",
-          "body": "An opening with long gaps between hits can make single accents sound like the main pulse. If you lose the count during a pause, pick it up where the drums return."
+          "body": "An opening with isolated hits can make occasional accents sound like the main pulse. If the tool marks the tempo uncertain, try a section with a repeating drum or bass pattern. If that section is not the one you’ll mix, note the difference so you don’t mistake its reading for the intro’s."
         },
         {
           "title": "An unexpected reading",
-          "body": "If a clear beat still gives an unexpected result, [tell us which passage you checked](/contact/) and where you hear the main accents."
+          "body": "If the number is about twice or half what you counted, check the Tempo reading setting before trying a new file. If neither setting fits, [tell us which passage you checked](/contact/), what result appeared, and where you hear the main accents. You don’t need to send the recording to report a problem."
         }
       ]
     },
     {
       "id": "close",
       "title": "Ready to Check a Track?",
-      "body": "Return to the track checker."
+      "body": "Start with the passage you plan to mix."
     }
   ],
   "faq": [
     {
       "question": "Which files can I analyze?",
-      "answer": "Use an audio file your browser can read. Browser audio decoding needs a complete file, as [MDN’s decoding reference](https://developer.mozilla.org/en-US/docs/Web/API/BaseAudioContext/decodeAudioData) explains. If your file stops playing halfway through, try a fresh copy of the original."
+      "answer": "Use a complete audio file that your browser can decode. MP3 or WAV is a good starting point if another format doesn’t open. [MDN’s decoding reference](https://developer.mozilla.org/en-US/docs/Web/API/BaseAudioContext/decodeAudioData) explains why the decoder needs a complete file even when you analyze only one passage. If the file itself stops playing halfway through, try a fresh copy."
     },
     {
       "question": "Where is the recording analyzed?",
-      "answer": "Analysis runs in your browser. If you are working with a collaborator’s recording, see the [privacy policy](/privacy/) for what happens when you reset the page and what the site measures."
+      "answer": "Analysis and passage playback run in your browser without uploading the file. See the [privacy policy](/privacy/) for what stays on your device and what the site measures separately."
     },
     {
       "question": "Where should I start my beat grid?",
-      "answer": "Start on the first beat of a bar you can pick out by ear. Listen for a repeating bass line or drum pattern to start over, then use that beat to anchor the timing marks in your mixing software."
+      "answer": "Start on the first beat of a bar you can pick out by ear. Listen for a repeating bass line or drum pattern to start over, then use that beat to anchor the timing marks in your mixing software. A BPM number tells you how far apart the marks should be, not where the first mark belongs."
     },
     {
       "question": "How should I use the key estimate?",
-      "answer": "Treat it as a starting point for checking harmony. A key such as C major names a tonal center, as the [guide to major scales](https://viva.pressbooks.pub/openmusictheory/chapter/major-scales/) illustrates. Listen to the two passages together before committing to a transition."
+      "answer": "Use it as a starting point for checking harmony. A key such as C major names a tonal center, as the [guide to major scales](https://viva.pressbooks.pub/openmusictheory/chapter/major-scales/) illustrates. If a track changes key, check the passage you’ll overlap. Listen to both tracks together before deciding whether the melodies work in the transition."
     },
     {
       "question": "Where should I put the copied reading?",
-      "answer": "Paste it next to the recording name in your set notes. If you keep several edits of the same song, add the version name so a collaborator can pull up the right cut. See [terms for using recordings](/terms/)."
+      "answer": "Paste it next to the recording name in your set notes. The plain-text reading includes tempo, key, the selected count, and the analyzed time range. If clipboard access is unavailable, you can select the confirmed reading on the page and copy it manually. Add the edit name if you use several versions of the same song. See the [terms for using recordings](/terms/)."
     }
   ],
+  "reviewedAt": "2026-12-06",
   "schema": {
     "@context": "https://schema.org",
     "@graph": [

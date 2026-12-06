@@ -66,6 +66,7 @@ export type PageSection = {
 };
 
 export type PageContent = {
+  reviewedAt?: string;
   title?: string;
   description?: string;
   eyebrow?: string;
