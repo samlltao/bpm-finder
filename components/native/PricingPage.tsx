@@ -1,0 +1,4 @@
+import { renderCopy } from "@/lib/copy-render";
+import type { NativeRouteProps } from './registry';
+import { SiteHeader,SiteFooter } from '../site/SiteChrome';
+export default function PricingPage({route,content,config}:NativeRouteProps){return <><SiteHeader config={config}/><main id="main"><header className="page-intro"><h1>{content.h1}</h1><p>{renderCopy(content.heroText)}</p></header><section className="page-content">{content.sections?.map((s:any)=><article key={s.id} id={s.id}><h2>{s.title}</h2><p>{renderCopy(s.body)}</p>{s.items?.map((x:any)=><p key={x.title}><b>{x.title}</b> — {x.body}</p>)}</article>)}</section></main><SiteFooter config={config}/></>}

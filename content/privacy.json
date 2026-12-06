@@ -40,6 +40,11 @@
       "id": "changes",
       "title": "Policy Changes",
       "body": "We update this policy before introducing a new use of personal information."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
     }
   ],
   "schema": {

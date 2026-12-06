@@ -5,22 +5,6 @@
   "heroText": "Choose a plan for a track you’re checking today or for sets you prepare and revisit regularly.",
   "ctas": [
     {
-      "label": "Choose monthly Plus",
-      "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "plus",
-      "provider": "stripe"
-    },
-    {
-      "label": "Choose yearly Plus",
-      "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "plus-year",
-      "provider": "stripe"
-    },
-    {
       "label": "Check a track free",
       "href": "/",
       "primary": false
@@ -30,7 +14,7 @@
     {
       "id": "plans",
       "title": "Choose Your Plan",
-      "body": "On Plus, reopen your saved readings across devices and export whole batches.",
+      "body": "Free is available now. Plus is coming soon, with saved readings across devices and batch exports.",
       "items": [
         {
           "title": "Free",
@@ -90,8 +74,8 @@
     },
     {
       "id": "checkout-trust",
-      "title": "Checkout",
-      "body": "Secure checkout. Cancel anytime."
+      "title": "Availability",
+      "body": "There is no checkout at launch. You can check a track without an account."
     }
   ],
   "faq": [
