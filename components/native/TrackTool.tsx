@@ -190,7 +190,7 @@ export function TrackTool({ t }: { t: UiStrings }) {
     </div>
     <div className="pulse-rail" aria-hidden="true"><svg viewBox="0 0 640 48" preserveAspectRatio="none"><path d="M0 24H114l8-6 7 11 8-5h79l7-9 7 19 8-10h78l8-18 7 36 9-18h78l8-10 7 20 9-10h79l7-6 7 11 8-5h114" fill="none" stroke="currentColor" strokeWidth="2" vectorEffect="non-scaling-stroke" /></svg></div>
     <div className="run-row">
-      <label className="start-field" htmlFor="start-seconds">{t.toolStartTime}<input id="start-seconds" name="start-seconds" data-tool-input="start-seconds" type="number" min="0" step="any" value={start} placeholder="0" disabled={busy} onChange={event => setStart(event.currentTarget.value)} /></label>
+      <label className="start-field" htmlFor="start-seconds">{t.toolStartTime}<input id="start-seconds" name="start-seconds" data-tool-input="start-seconds" type="number" min="0" step="any" value={start} placeholder="0" disabled={busy} onChange={event => setStart(event.currentTarget.value)} /><span className="tool-hint">{t.toolRangeHint}</span></label>
       <button className="button primary" type="submit" data-tool-primary data-jtbd-action aria-disabled={!file || busy || exampleLoading} aria-busy={busy}>{busy ? t.toolWorking : file ? t.toolAnalyze : t.toolMissing}</button>
     </div>
     {error === t.toolRangeError && <p role="alert" data-tool-error>{error}</p>}

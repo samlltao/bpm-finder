@@ -57,7 +57,7 @@
 .plan-table :is(th,td) { padding: 12px; border-block-end: 1px solid currentColor; }
 .plan-table thead { background: color-mix(in srgb, currentColor 8%, transparent); }
 .checked-date { margin-block-start: 12px; }
-@media (max-width: 700px) { .price-options { grid-template-columns: minmax(0, 1fr); } .plan-table :is(th,td) { padding: 10px 6px; } }
+@media (max-width: 700px) { .price-options { grid-template-columns: minmax(0, 1fr); } .plan-table :is(th,td) { padding: 10px 6px; } .plan-table th:first-child { min-width: 10rem; } }
 
 .home-close .button, #close .button { margin-top: 16px; }
 #close .tool-hint { margin-top: 8px; }
