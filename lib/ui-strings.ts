@@ -17,6 +17,12 @@
 
 /** Every string the site's code uses, in the primary language. */
 const primary = {
+  toolExample: "Load example track (5 MB)",
+  toolExampleLoading: "Loading example track…",
+  toolExampleError: "Couldn’t load the example. Try again or choose your own audio.",
+  toolExampleFile: "Monkeys Spinning Monkeys.mp3",
+  toolExampleCredit: '"Monkeys Spinning Monkeys" by Kevin MacLeod',
+  toolExampleLicense: "CC BY 4.0",
   toolChoose: "Choose an audio file",
   toolMissing: "Choose a track first",
   toolAnalyze: "Analyze track",

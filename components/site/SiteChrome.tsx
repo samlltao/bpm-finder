@@ -17,13 +17,13 @@ export function SiteHeader({ config, currentPath }: ChromeProps & { currentPath?
     <header className="site-header">
       <a className="skip-link" href="#main">{t.skipContent}</a>
       <div className="header-inner">
-        <Link className="brand" href="/">
+        <Link prefetch={false} className="brand" href="/">
           {config.brandLogo && <img className="brand-logo" src={config.brandLogo} alt="" width={32} height={32} />}
           {config.brandName}
         </Link>
         <nav className="header-nav" aria-label={t.mainNavigation}>
           {config.nav.map(({ href, label }) => (
-            <Link key={href} href={href} aria-current={active === normalized(href) ? 'page' : undefined}>{label}</Link>
+            <Link prefetch={false} key={href} href={href} aria-current={active === normalized(href) ? 'page' : undefined}>{label}</Link>
           ))}
         </nav>
       </div>
@@ -41,7 +41,7 @@ export function SiteFooter({ config }: ChromeProps) {
           {config.footerGroups?.map(group => (
             <div className="footer-group" key={group.title}>
               <strong>{group.title}</strong>
-              <ul>{group.links.map(({ href, label }) => <li key={href}><Link href={href}>{label}</Link></li>)}</ul>
+              <ul>{group.links.map(({ href, label }) => <li key={href}><Link prefetch={false} href={href}>{label}</Link></li>)}</ul>
             </div>
           ))}
         </nav>

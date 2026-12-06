@@ -9,13 +9,43 @@ type Mode = keyof typeof ratios;
 const notes = ['C', 'C♯', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B'];
 const time = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 
+// Use a real clip so the media timeline and its seekable range match the reading.
+function passageAudio(buffer: AudioBuffer, start: number, seconds: number): Blob {
+  const first = Math.floor(start * buffer.sampleRate);
+  const frames = Math.min(buffer.length - first, Math.round(seconds * buffer.sampleRate));
+  const channels = Math.min(2, buffer.numberOfChannels);
+  const bytes = frames * channels * 2;
+  const wav = new ArrayBuffer(44 + bytes);
+  const view = new DataView(wav);
+  const tag = (offset: number, value: string) => {
+    for (let i = 0; i < value.length; i++) view.setUint8(offset + i, value.charCodeAt(i));
+  };
+  tag(0, 'RIFF'); view.setUint32(4, bytes + 36, true); tag(8, 'WAVE'); tag(12, 'fmt ');
+  view.setUint32(16, 16, true); view.setUint16(20, 1, true); view.setUint16(22, channels, true);
+  view.setUint32(24, buffer.sampleRate, true); view.setUint32(28, buffer.sampleRate * channels * 2, true);
+  view.setUint16(32, channels * 2, true); view.setUint16(34, 16, true);
+  tag(36, 'data'); view.setUint32(40, bytes, true);
+  for (let ch = 0; ch < channels; ch++) {
+    const samples = buffer.getChannelData(ch);
+    for (let i = 0; i < frames; i++) {
+      const sample = Math.max(-1, Math.min(1, samples[first + i]));
+      view.setInt16(44 + (i * channels + ch) * 2, sample * (sample < 0 ? 32768 : 32767), true);
+    }
+  }
+  return new Blob([wav], { type: 'audio/wav' });
+}
+
 export function TrackTool({ t }: { t: UiStrings }) {
   const picker = useRef<HTMLInputElement>(null);
   const resultElement = useRef<HTMLElement>(null);
   const audio = useRef<HTMLAudioElement>(null);
+  const exampleJob = useRef<AbortController | null>(null);
   const job = useRef<AbortController | null>(null);
   const cache = useRef<{ file: File; buffer: AudioBuffer } | null>(null);
   const [file, setFile] = useState<File>();
+  const [exampleLoading, setExampleLoading] = useState(false);
+  const [exampleError, setExampleError] = useState(false);
+  const [clip, setClip] = useState<Blob | null>(null);
   const [url, setUrl] = useState('');
   const [start, setStart] = useState('0');
   const [mode, setMode] = useState<Mode>('original');
@@ -35,18 +65,21 @@ export function TrackTool({ t }: { t: UiStrings }) {
   const reading = `${tempo} / ${key} / ${modeLabel} / ${range}`;
 
   useEffect(() => {
-    if (!file) return;
-    const next = URL.createObjectURL(file);
+    if (!clip) { setUrl(''); return; }
+    const next = URL.createObjectURL(clip);
     setUrl(next);
     return () => URL.revokeObjectURL(next);
-  }, [file]);
-  useEffect(() => () => job.current?.abort(), []);
+  }, [clip]);
+  useEffect(() => () => { job.current?.abort(); exampleJob.current?.abort(); }, []);
   useEffect(() => {
     const el = resultElement.current;
     if (result && el && el.getBoundingClientRect().top > window.innerHeight - 80) el.scrollIntoView({ block: 'nearest' });
   }, [result]);
 
   function choose(next?: File) {
+    exampleJob.current?.abort();
+    setExampleLoading(false);
+    setExampleError(false);
     job.current?.abort();
     audio.current?.pause();
     cache.current = null;
@@ -56,14 +89,40 @@ export function TrackTool({ t }: { t: UiStrings }) {
     setNotice('');
     setConfirmed(false);
     setResult(null);
+    setClip(null);
     setStart('0');
     setMode('original');
     setState('idle');
   }
 
+  async function loadExample() {
+    if (busy || exampleLoading) return;
+    const controller = new AbortController();
+    exampleJob.current = controller;
+    setExampleError(false);
+    setExampleLoading(true);
+    try {
+      const response = await fetch('/runtime/track-example/monkeys-spinning-monkeys.mp3', { signal: controller.signal });
+      if (!response.ok) throw new Error('example_unavailable');
+      const blob = await response.blob();
+      controller.signal.throwIfAborted();
+      const example = new File([blob], t.toolExampleFile, { type: 'audio/mpeg' });
+      if (picker.current) {
+        const transfer = new DataTransfer();
+        transfer.items.add(example);
+        picker.current.files = transfer.files;
+      }
+      choose(example);
+    } catch {
+      if (controller.signal.aborted) return;
+      setExampleError(true);
+      setExampleLoading(false);
+    }
+  }
+
   async function run() {
     if (!file) { picker.current?.focus(); return; }
-    if (busy) return;
+    if (busy || exampleLoading) return;
     job.current?.abort();
     const controller = new AbortController();
     job.current = controller;
@@ -73,6 +132,7 @@ export function TrackTool({ t }: { t: UiStrings }) {
     setNotice('');
     setConfirmed(false);
     setResult(null);
+    setClip(null);
     setError('');
     setProgress(5);
     setState('running');
@@ -95,6 +155,7 @@ export function TrackTool({ t }: { t: UiStrings }) {
       setProgress(20);
       const estimate = await estimateTrack(buffer, offset, setProgress, controller.signal);
       controller.signal.throwIfAborted();
+      setClip(passageAudio(buffer, offset, estimate.seconds));
       setResult({ ...estimate, start: offset });
       setState('done');
     } catch {
@@ -107,13 +168,12 @@ export function TrackTool({ t }: { t: UiStrings }) {
   async function audition() {
     const media = audio.current;
     if (!media || !result) return;
-    // Toggle synchronously from the element's state so a second press during
-    // the play() promise transition still stops the active passage.
+    // Stop on a second press even if the first play() promise has not settled.
     if (!media.paused || playing) { media.pause(); setPlaying(false); return; }
     try {
-      if (media.currentTime < result.start || media.currentTime >= result.start + result.seconds) media.currentTime = result.start;
+      if (media.ended) media.currentTime = 0;
       await media.play();
-    } catch { setNotice(t.toolPlaybackError); }
+    } catch (error) { if (!(error instanceof DOMException && error.name === 'AbortError')) setNotice(t.toolPlaybackError); }
   }
 
   async function confirm() {
@@ -131,10 +191,15 @@ export function TrackTool({ t }: { t: UiStrings }) {
     <div className="pulse-rail" aria-hidden="true"><svg viewBox="0 0 640 48" preserveAspectRatio="none"><path d="M0 24H114l8-6 7 11 8-5h79l7-9 7 19 8-10h78l8-18 7 36 9-18h78l8-10 7 20 9-10h79l7-6 7 11 8-5h114" fill="none" stroke="currentColor" strokeWidth="2" vectorEffect="non-scaling-stroke" /></svg></div>
     <div className="run-row">
       <label className="start-field" htmlFor="start-seconds">{t.toolStartTime}<input id="start-seconds" name="start-seconds" data-tool-input="start-seconds" type="number" min="0" step="any" value={start} placeholder="0" disabled={busy} onChange={event => setStart(event.currentTarget.value)} /></label>
-      <button className="button primary" type="submit" data-tool-primary data-jtbd-action aria-disabled={!file || busy} aria-busy={busy}>{busy ? t.toolWorking : file ? t.toolAnalyze : t.toolMissing}</button>
+      <button className="button primary" type="submit" data-tool-primary data-jtbd-action aria-disabled={!file || busy || exampleLoading} aria-busy={busy}>{busy ? t.toolWorking : file ? t.toolAnalyze : t.toolMissing}</button>
     </div>
     {error === t.toolRangeError && <p role="alert" data-tool-error>{error}</p>}
     <p className="tool-hint">{t.toolLocal}</p>
+    <div className="track-example">
+      <button type="button" className="example-link" data-shipsite-example disabled={exampleLoading || busy} aria-busy={exampleLoading} onClick={() => void loadExample()}>{exampleLoading ? t.toolExampleLoading : t.toolExample}</button>
+      <small data-shipsite-example-credit><a href="https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400011">{t.toolExampleCredit}</a> <a href="https://creativecommons.org/licenses/by/4.0/">{t.toolExampleLicense}</a></small>
+      {exampleError && <p role="alert">{t.toolExampleError}</p>}
+    </div>
     {busy && <div className="tool-progress"><p role="status">{progress < 20 ? t.toolDecoding : t.toolEstimating}</p><progress aria-label={t.toolWorking} max={100} value={progress} /></div>}
     {result && <section className="track-result" ref={resultElement} data-tool-result data-tool-output>
       <div className="result-numbers"><strong>{tempo}</strong><span>{key}</span><span>{range}</span></div>
@@ -142,7 +207,8 @@ export function TrackTool({ t }: { t: UiStrings }) {
         <path d="M0 32H640" stroke="currentColor" opacity=".55" />
         {result.pulse.map((value, i) => <rect key={i} x={i * 5} y={32 - value * 29} width="3" height={Math.max(1, value * 58)} fill="currentColor" />)}
       </svg>
-      <audio ref={audio} src={url} preload="metadata" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)} onTimeUpdate={() => { const media = audio.current; if (media && media.currentTime >= result.start + result.seconds) media.pause(); }} />
+      <audio ref={audio} src={url} preload="metadata"
+        onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)} />
       <div className="track-adjust">
         <button className="button secondary" type="button" aria-pressed={playing} onClick={() => void audition()}>{playing ? t.toolPause : t.toolPlay}</button>
         <label>{t.toolMode}<select name="tempo-mode" data-tool-input="tempo-mode" value={mode} onChange={event => { setMode(event.currentTarget.value as Mode); setConfirmed(false); setNotice(''); }}><option value="half">{t.toolHalf}</option><option value="original">{t.toolOriginal}</option><option value="double">{t.toolDouble}</option></select></label>
