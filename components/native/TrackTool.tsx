@@ -107,7 +107,9 @@ export function TrackTool({ t }: { t: UiStrings }) {
   async function audition() {
     const media = audio.current;
     if (!media || !result) return;
-    if (!media.paused) { media.pause(); return; }
+    // Toggle synchronously from the element's state so a second press during
+    // the play() promise transition still stops the active passage.
+    if (!media.paused || playing) { media.pause(); setPlaying(false); return; }
     try {
       if (media.currentTime < result.start || media.currentTime >= result.start + result.seconds) media.currentTime = result.start;
       await media.play();

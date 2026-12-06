@@ -21,6 +21,8 @@
 // observable.
 import { receiveContact } from './backend/contact.mjs';
 import { handleAuth } from './backend/auth.mjs';
+import { handleReadings } from './backend/readings.mjs';
+import { handleBatches } from './backend/batches.mjs';
 
 const cspManifestCache = new WeakMap();
 
@@ -122,7 +124,11 @@ export default {
       ? await receiveContact(request, env)
       : pathname.startsWith('/api/auth/')
         ? await handleAuth(request, env)
-        : await env.ASSETS.fetch(request);
+        : pathname === '/api/readings' || pathname.startsWith('/api/readings/')
+          ? await handleReadings(request, env)
+          : pathname.startsWith('/api/batches/')
+            ? await handleBatches(request, env)
+            : await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
     if (cacheControl) headers.set("Cache-Control", cacheControl);
