@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { estimateTrack, type TrackEstimate } from '../../lib/track-analysis';
+import { newAttemptId, reportSiteEvent } from '../../lib/site-events';
 import type { UiStrings } from '../../lib/ui-strings';
 
 const ratios = { half: .5, original: 1, double: 2 };
@@ -136,6 +137,9 @@ export function TrackTool({ t }: { t: UiStrings }) {
     setError('');
     setProgress(5);
     setState('running');
+    const attempt_id = newAttemptId();
+    reportSiteEvent({ name: 'task_start', props: { attempt_id } });
+    let reason: 'decode_error' | 'analysis_error' = 'decode_error';
     try {
       let buffer = cache.current?.file === file ? cache.current.buffer : null;
       if (!buffer) {
@@ -148,18 +152,22 @@ export function TrackTool({ t }: { t: UiStrings }) {
         cache.current = { file, buffer };
       }
       if (!Number.isFinite(offset) || offset < 0 || offset >= buffer.duration) {
+        reportSiteEvent({ name: 'task_error', props: { attempt_id, reason: 'invalid_offset' } });
         setError(t.toolRangeError);
         setState('error');
         return;
       }
+      reason = 'analysis_error';
       setProgress(20);
       const estimate = await estimateTrack(buffer, offset, setProgress, controller.signal);
       controller.signal.throwIfAborted();
       setClip(passageAudio(buffer, offset, estimate.seconds));
       setResult({ ...estimate, start: offset });
       setState('done');
+      reportSiteEvent({ name: 'task_complete', props: { attempt_id } });
     } catch {
       if (controller.signal.aborted) return;
+      reportSiteEvent({ name: 'task_error', props: { attempt_id, reason } });
       setError(t.toolUnreadable);
       setState('error');
     }
@@ -178,7 +186,11 @@ export function TrackTool({ t }: { t: UiStrings }) {
 
   async function confirm() {
     setConfirmed(true);
-    try { await navigator.clipboard.writeText(reading); setNotice(t.toolCopied); }
+    try {
+      await navigator.clipboard.writeText(reading);
+      setNotice(t.toolCopied);
+      reportSiteEvent({ name: 'export' });
+    }
     catch { setNotice(t.toolCopyManually); }
   }
 

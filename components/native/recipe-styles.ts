@@ -22,6 +22,12 @@ button,input,select,textarea{font:inherit}img{max-width:100%}small{font-size:.87
 @media(max-width:700px){:root{--space-section:44px}.container,.header-inner,.footer-inner{width:calc(100% - 32px)}.header-inner{min-height:60px}.header-nav{gap:12px}.hero{padding-top:24px}.instrument{margin-top:20px;padding:16px;gap:12px}.upload-bay{padding:14px}.run-row .primary{width:100%}.footer-inner{grid-template-columns:1fr}.track-result{padding:12px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
+.counting-media{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.counting-media img{display:block;width:100%;aspect-ratio:4/3;height:auto;object-fit:cover;border-radius:var(--radius-control)}
+.beat-figure{margin:16px 0 0;max-width:720px}
+.beat-figure img{display:block;width:100%;height:auto;border-radius:var(--radius-control)}
+@media(max-width:700px){.counting-media{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 .track-example { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 1rem; }
 .track-example small { font-size: 13px; }
 .track-example a, .example-link { text-decoration: underline; text-underline-offset: .2em; }

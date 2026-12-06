@@ -4,6 +4,27 @@ import { Container } from '../Layout';
 import { TrackTool } from './TrackTool';
 import { renderCopy } from '../../lib/copy-render';
 import { uiStringsFor } from '../../lib/ui-strings';
+import { imageDerivatives } from '../../lib/images';
+
+const countingMedia = [
+  { src: '/images/booth-mix.jpg', alt: 'Hands working the controls on a DJ mixer' },
+  { src: '/images/home-studio.jpg', alt: 'A keyboard set up beside a window' },
+  { src: '/images/set-notes.jpg', alt: 'A person writing notes in a graph-paper notebook' },
+  { src: '/images/drummer-cue.jpg', alt: 'A drummer holding a stick above the drumhead' },
+];
+
+function CountingMedia() {
+  return <div className="counting-media">
+    {countingMedia.map(({ src, alt }) => {
+      const image = imageDerivatives(src);
+      return <picture key={src}>
+        {image?.sources.map(source => <source key={source.type} {...source} sizes="(min-width: 701px) 280px, 46vw" />)}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={src} alt={alt} loading="lazy" decoding="async" width={image?.width} height={image?.height} />
+      </picture>;
+    })}
+  </div>;
+}
 
 export default function HomePage({ content, config, route }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
@@ -33,7 +54,16 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
           <Container>
             <h2>{section.title}</h2>
             <p>{renderCopy(section.body)}</p>
-            {section.steps?.map(step => <article key={step.title}><h3>{step.title}</h3><p>{renderCopy(step.body)}</p></article>)}
+            {section.steps?.map((step, stepIndex) => <article key={step.title}>
+              <h3>{step.title}</h3><p>{renderCopy(step.body)}</p>
+              {section.id === 'how-it-works' && stepIndex === 0 && <CountingMedia />}
+              {section.id === 'how-it-works' && stepIndex === 1 && (
+                <figure className="beat-figure">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src="/images/beat-count.png" alt="Over the same passage, Half-time marks two beats, Original-time marks four, and Double-time marks eight." width={960} height={360} loading="lazy" decoding="async" />
+                </figure>
+              )}
+            </article>)}
             {section.items?.map(item => <article key={item.title}><h3>{item.title}</h3><p>{renderCopy(item.body)}</p></article>)}
             {closing && <>
               {review && <p className="tool-hint">{t.homeReviewed} <time dateTime={review}>{new Intl.DateTimeFormat(config.language, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(review))}</time></p>}

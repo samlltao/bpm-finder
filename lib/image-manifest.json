@@ -1,4 +1,30 @@
 {
+  "/images/beat-count.png": {
+    "width": 960,
+    "height": 360,
+    "variants": [
+      {
+        "src": "/images/derived/beat-count.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/beat-count.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/beat-count.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/beat-count.w960.webp",
+        "width": 960,
+        "format": "webp"
+      }
+    ]
+  },
   "/images/booth-mix.jpg": {
     "width": 1880,
     "height": 1253,

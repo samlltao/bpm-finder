@@ -6,432 +6,237 @@
   "language": "en",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "BPM Finder | Free Tempo and Key Check for Audio Files",
-    "description": "Use BPM Finder free to estimate tempo and key from an audio file, listen to the passage you plan to mix, and copy your reading with its time range.",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "BPM Finder",
-    "role": "home",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "cc04faba87900c41c1108e69e16093dccda30ab1703ce326225c82594c0bd6bf",
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:d75212c7a7aa10631b2298fe024cb5a2e4989796ae63bd0241219f377b738e08",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-06"
-  },
-  {
-    "path": "/pricing/",
-    "contentKey": "pricing",
-    "title": "Pricing | BPM Finder",
-    "description": "Choose a plan for occasional track checks or for keeping readings and exporting batches across sessions.",
-    "index": false,
-    "canonical": "/pricing/",
-    "navLabel": "Pricing | BPM Finder",
-    "routeArchetype": "pricing",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/pricing/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "93673aad74560289f0d55a6e36f9212960a26c87454f67037f9aad1dc86820cf",
-    "requiredStates": [
-      "plans_ready",
-      "checkout_unavailable_or_removed"
-    ],
-    "requiredActions": [
-      "inspect_plan_limits",
-      "select_plan_or_contact"
-    ],
-    "copyContractRef": "copy:b9e22772eb24ad70e0258215fd2e6b86c00ecc1798aabee8878b4fa1b4e9fa14",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-06"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "Contact | BPM Finder",
-    "description": "Write about a tempo or key reading, suggest a track prep feature, or ask about billing or privacy.",
-    "index": false,
-    "canonical": "/contact/",
-    "navLabel": "Contact | BPM Finder",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "508f003f846deeec49872d1322998ae33188fed094b005eea5be2a7aa2bbef0b",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:c465f50eb02b720257fa285e5759b0eeff9f2891b669670d13f0f21789329fa5",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-06"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "Privacy Policy | BPM Finder",
-    "description": "See how BPM Finder handles audio, usage counts, connection logs and the information you send through the contact form.",
-    "index": false,
-    "canonical": "/privacy/",
-    "navLabel": "Privacy Policy | BPM Finder",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/privacy/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "8df61b6cfeabee54b114803adc3b117d763dbc137b9d3dffabd219d122321a95",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:e1b59cf822c4f7baedfa64bb12b6c3fe68586067edfaf62af6148e1fe299ef2e",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-06"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "Terms of Use | BPM Finder",
-    "description": "Read the conditions for analyzing audio with BPM Finder, including recording rights and the limits of tempo and key estimates.",
-    "index": false,
-    "canonical": "/terms/",
-    "navLabel": "Terms of Use | BPM Finder",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/terms/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "0e4c6e80067b2c28d6b6f61d4ecae15e1da1ab99b4994b476b9106e73cc2050f",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:604393e292fa68303f3eb9eab260fb4e517641137464550a5b5ca83aa2986051",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-06"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "BPM Finder | Free Tempo and Key Check for Audio Files",
+      "description": "Use BPM Finder free to estimate tempo and key from an audio file, listen to the passage you plan to mix, and copy your reading with its time range.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "BPM Finder",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "cc04faba87900c41c1108e69e16093dccda30ab1703ce326225c82594c0bd6bf",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:d75212c7a7aa10631b2298fe024cb5a2e4989796ae63bd0241219f377b738e08",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-06"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Pricing | BPM Finder",
+      "description": "Choose a plan for occasional track checks or for keeping readings and exporting batches across sessions.",
+      "index": false,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing | BPM Finder",
+      "routeArchetype": "pricing",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "93673aad74560289f0d55a6e36f9212960a26c87454f67037f9aad1dc86820cf",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:b9e22772eb24ad70e0258215fd2e6b86c00ecc1798aabee8878b4fa1b4e9fa14",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-06"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact | BPM Finder",
+      "description": "Write about a tempo or key reading, suggest a track prep feature, or ask about billing or privacy.",
+      "index": false,
+      "canonical": "/contact/",
+      "navLabel": "Contact | BPM Finder",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "508f003f846deeec49872d1322998ae33188fed094b005eea5be2a7aa2bbef0b",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:c465f50eb02b720257fa285e5759b0eeff9f2891b669670d13f0f21789329fa5",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-06"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Privacy Policy | BPM Finder",
+      "description": "See how BPM Finder handles audio, usage counts, connection logs and the information you send through the contact form.",
+      "index": false,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy Policy | BPM Finder",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "8df61b6cfeabee54b114803adc3b117d763dbc137b9d3dffabd219d122321a95",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:e1b59cf822c4f7baedfa64bb12b6c3fe68586067edfaf62af6148e1fe299ef2e",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-06"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Terms of Use | BPM Finder",
+      "description": "Read the conditions for analyzing audio with BPM Finder, including recording rights and the limits of tempo and key estimates.",
+      "index": false,
+      "canonical": "/terms/",
+      "navLabel": "Terms of Use | BPM Finder",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "0e4c6e80067b2c28d6b6f61d4ecae15e1da1ab99b4994b476b9106e73cc2050f",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:604393e292fa68303f3eb9eab260fb4e517641137464550a5b5ca83aa2986051",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-06"
+    }
+  ],
   "nav": [
-  {
-    "label": "BPM Finder",
-    "href": "/"
-  },
-  {
-    "label": "Pricing",
-    "href": "/pricing/"
-  }
-],
+    {
+      "label": "BPM Finder",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    }
+  ],
   "navGroups": [],
   "navMore": [],
   "design": {
-  "background": "#092f36",
-  "surface": "#12444a",
-  "text": "#f3fcf8",
-  "accent": "#70f0cb",
-  "font": "Inter, Arial, sans-serif"
-},
-  "visual": {
-  "layoutArchetype": "",
-  "navigationModel": "",
-  "heroComposition": "",
-  "radiusFamily": "",
-  "buttonGeometry": "",
-  "surfaceTreatment": "",
-  "backgroundTexture": "",
-  "dataDisplay": "",
-  "sectionSequence": [],
-  "density": "comfortable",
-  "motion": "responsive",
-  "motionMotifs": [
-    "",
-    ""
-  ],
-  "typeScale": 1.32,
-  "headingWeight": 700,
-  "headingCase": "none",
-  "contentMeasure": 72,
-  "maxWidth": 1160,
-  "colors": {
     "background": "#092f36",
     "surface": "#12444a",
     "text": "#f3fcf8",
     "accent": "#70f0cb",
-    "secondary": "#ffbd59",
-    "gradient": {
-      "angle": 150,
-      "from": "#154648",
-      "to": "#286963"
-    },
-    "font": "Inter, Arial, sans-serif",
-    "headingFont": "'Barlow Condensed', Impact, sans-serif"
+    "font": "Inter, Arial, sans-serif"
   },
-  "variantDefaults": {
-    "tool": "",
-    "table": ""
-  },
-  "aestheticDirection": "",
-  "customDialect": {
-    "space": {
-      "related": 0.85,
-      "group": 1.05,
-      "section": 1.25
-    },
-    "headingTracking": "-0.02em",
-    "displayFloorBoost": 1.12,
-    "textureOpacity": 0,
-    "motion": {
-      "duration": 0.8,
-      "distance": 1,
-      "ease": "cubic-bezier(0.2,0,0,1)"
-    }
-  },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "Hear the beat you’ll mix",
-    "lede": "Choose your recording, audition the passage, and copy the confirmed tempo, key estimate, and time range."
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
-  "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav"
+  "visual": {
+    "layoutArchetype": "",
+    "navigationModel": "",
+    "heroComposition": "",
+    "radiusFamily": "",
+    "buttonGeometry": "",
+    "surfaceTreatment": "",
+    "backgroundTexture": "",
+    "dataDisplay": "",
+    "sectionSequence": [],
+    "density": "comfortable",
+    "motion": "responsive",
+    "motionMotifs": [
+      "",
+      ""
+    ],
+    "typeScale": 1.32,
+    "headingWeight": 700,
+    "headingCase": "none",
+    "contentMeasure": 72,
+    "maxWidth": 1160,
+    "colors": {
+      "background": "#092f36",
+      "surface": "#12444a",
+      "text": "#f3fcf8",
+      "accent": "#70f0cb",
+      "secondary": "#ffbd59",
+      "gradient": {
+        "angle": 150,
+        "from": "#154648",
+        "to": "#286963"
       },
-      {
-        "type": "stack",
-        "children": [
-          {
-            "type": "hero",
-            "emphasis": "lead"
-          },
-          {
-            "type": "tool",
-            "variant": "单一连续工作面：未选文件只显示可辨识的上传控件；分析时显示阶段；成功后同一面内先给拍速调性，再给选段、试听与复制。脉冲轨",
-            "capability": "local-track-reading"
-          },
-          {
-            "type": "prose",
-            "source": "how-it-works"
-          },
-          {
-            "type": "prose",
-            "source": "limits"
-          },
-          {
-            "type": "prose",
-            "source": "close"
-          },
-          {
-            "type": "faq"
-          }
-        ]
+      "font": "Inter, Arial, sans-serif",
+      "headingFont": "'Barlow Condensed', Impact, sans-serif"
+    },
+    "variantDefaults": {
+      "tool": "",
+      "table": ""
+    },
+    "aestheticDirection": "",
+    "customDialect": {
+      "space": {
+        "related": 0.85,
+        "group": 1.05,
+        "section": 1.25
       },
-      {
-        "type": "footer"
+      "headingTracking": "-0.02em",
+      "displayFloorBoost": 1.12,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 0.8,
+        "distance": 1,
+        "ease": "cubic-bezier(0.2,0,0,1)"
       }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/pricing/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "stack",
-          "children": [
-            {
-              "type": "hero"
-            },
-            {
-              "type": "cards",
-              "source": "plans"
-            },
-            {
-              "type": "table",
-              "source": "compare",
-              "mobilePresentation": "cards"
-            },
-            {
-              "type": "prose",
-              "source": "checkout-trust"
-            },
-            {
-              "type": "faq"
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Hear the beat you’ll mix",
+      "lede": "Choose your recording, audition the passage, and copy the confirmed tempo, key estimate, and time range."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
   },
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "stack",
-          "children": [
-            {
-              "type": "hero"
-            },
-            {
-              "type": "prose",
-              "source": "tool-feedback"
-            },
-            {
-              "type": "prose",
-              "source": "account-questions"
-            },
-            {
-              "type": "prose",
-              "source": "support-scope"
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/privacy/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "stack",
-          "children": [
-            {
-              "type": "hero"
-            },
-            {
-              "type": "prose",
-              "source": "audio"
-            },
-            {
-              "type": "prose",
-              "source": "saved-readings"
-            },
-            {
-              "type": "prose",
-              "source": "usage"
-            },
-            {
-              "type": "prose",
-              "source": "subscriptions"
-            },
-            {
-              "type": "prose",
-              "source": "messages"
-            },
-            {
-              "type": "prose",
-              "source": "changes"
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/terms/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "stack",
-          "children": [
-            {
-              "type": "hero"
-            },
-            {
-              "type": "prose",
-              "source": "permitted-use"
-            },
-            {
-              "type": "prose",
-              "source": "estimates"
-            },
-            {
-              "type": "prose",
-              "source": "liability"
-            },
-            {
-              "type": "prose",
-              "source": "operator"
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/": {
+  "composition": {
     "root": {
       "type": "shell",
       "children": [
@@ -472,300 +277,516 @@
         }
       ]
     }
-  }
-},
+  },
+  "routeCompositions": {
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "hero"
+              },
+              {
+                "type": "cards",
+                "source": "plans"
+              },
+              {
+                "type": "table",
+                "source": "compare",
+                "mobilePresentation": "cards"
+              },
+              {
+                "type": "prose",
+                "source": "checkout-trust"
+              },
+              {
+                "type": "faq"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "hero"
+              },
+              {
+                "type": "prose",
+                "source": "tool-feedback"
+              },
+              {
+                "type": "prose",
+                "source": "account-questions"
+              },
+              {
+                "type": "prose",
+                "source": "support-scope"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "hero"
+              },
+              {
+                "type": "prose",
+                "source": "audio"
+              },
+              {
+                "type": "prose",
+                "source": "saved-readings"
+              },
+              {
+                "type": "prose",
+                "source": "usage"
+              },
+              {
+                "type": "prose",
+                "source": "subscriptions"
+              },
+              {
+                "type": "prose",
+                "source": "messages"
+              },
+              {
+                "type": "prose",
+                "source": "changes"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "hero"
+              },
+              {
+                "type": "prose",
+                "source": "permitted-use"
+              },
+              {
+                "type": "prose",
+                "source": "estimates"
+              },
+              {
+                "type": "prose",
+                "source": "liability"
+              },
+              {
+                "type": "prose",
+                "source": "operator"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "hero",
+                "emphasis": "lead"
+              },
+              {
+                "type": "tool",
+                "variant": "单一连续工作面：未选文件只显示可辨识的上传控件；分析时显示阶段；成功后同一面内先给拍速调性，再给选段、试听与复制。脉冲轨",
+                "capability": "local-track-reading"
+              },
+              {
+                "type": "prose",
+                "source": "how-it-works"
+              },
+              {
+                "type": "prose",
+                "source": "limits"
+              },
+              {
+                "type": "prose",
+                "source": "close"
+              },
+              {
+                "type": "faq"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
   "capabilities": [],
   "toolSpecs": [
-  {
-    "id": "local-track-reading",
-    "title": "BPM Finder",
-    "jtbd": "The browser estimates BPM and key from a selected audio file, lets the user audition and choose a half-time, original-time, or double-time reading, and copies the confirmed reading with its selected time range.",
-    "inputs": [
-      {
-        "id": "audio-file",
-        "kind": "file",
-        "label": "Choose an audio recording",
-        "required": true,
-        "typical": {
-          "kind": "song",
-          "profile": "A complete 3–5 minute MP3 or WAV recording, commonly 4–10 MB."
-        }
-      },
-      {
-        "id": "start-seconds",
-        "kind": "number",
-        "label": "Start time (seconds)",
-        "required": true
-      },
-      {
-        "id": "tempo-mode",
-        "kind": "select",
-        "label": "Tempo reading",
-        "required": true,
-        "options": [
-          {
-            "value": "half",
-            "label": "Half-time"
-          },
-          {
-            "value": "original",
-            "label": "Original-time"
-          },
-          {
-            "value": "double",
-            "label": "Double-time"
-          }
-        ]
-      },
-      {
-        "id": "confirm-reading",
-        "kind": "select",
-        "label": "Confirm reading",
-        "required": true,
-        "options": [
-          {
-            "value": "yes",
-            "label": "Confirm and copy reading"
-          }
-        ]
-      }
-    ],
-    "output": {
-      "label": "Confirmed reading",
-      "description": "A visible BPM estimate, key estimate or plainly uncertain key, selected tempo mode, selected start and end time, original-audio audition toggle and one copyable line containing the confirmed values an"
-    },
-    "acceptance": [
-      {
-        "id": "platform-audio",
-        "given": {},
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "120 BPM"
-          },
-          {
-            "kind": "contains",
-            "value": "major"
-          }
-        ],
-        "files": {
-          "audio-file": {
-            "name": "shipsite-test-music.wav",
-            "mimeType": "audio/wav",
-            "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
-          }
-        }
-      },
-      {
-        "id": "reject-unreadable",
-        "given": {},
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "couldn’t read"
-          }
-        ],
-        "files": {
-          "audio-file": {
-            "name": "bad.wav",
-            "mimeType": "audio/wav",
-            "base64": ""
+    {
+      "id": "local-track-reading",
+      "title": "BPM Finder",
+      "jtbd": "The browser estimates BPM and key from a selected audio file, lets the user audition and choose a half-time, original-time, or double-time reading, and copies the confirmed reading with its selected time range.",
+      "inputs": [
+        {
+          "id": "audio-file",
+          "kind": "file",
+          "label": "Choose an audio recording",
+          "required": true,
+          "typical": {
+            "kind": "song",
+            "profile": "A complete 3–5 minute MP3 or WAV recording, commonly 4–10 MB."
           }
         },
-        "expectedState": "error"
-      }
+        {
+          "id": "start-seconds",
+          "kind": "number",
+          "label": "Start time (seconds)",
+          "required": true
+        },
+        {
+          "id": "tempo-mode",
+          "kind": "select",
+          "label": "Tempo reading",
+          "required": true,
+          "options": [
+            {
+              "value": "half",
+              "label": "Half-time"
+            },
+            {
+              "value": "original",
+              "label": "Original-time"
+            },
+            {
+              "value": "double",
+              "label": "Double-time"
+            }
+          ]
+        },
+        {
+          "id": "confirm-reading",
+          "kind": "select",
+          "label": "Confirm reading",
+          "required": true,
+          "options": [
+            {
+              "value": "yes",
+              "label": "Confirm and copy reading"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "label": "Confirmed reading",
+        "description": "A visible BPM estimate, key estimate or plainly uncertain key, selected tempo mode, selected start and end time, original-audio audition toggle and one copyable line containing the confirmed values an"
+      },
+      "acceptance": [
+        {
+          "id": "platform-audio",
+          "given": {},
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "120 BPM"
+            },
+            {
+              "kind": "contains",
+              "value": "major"
+            }
+          ],
+          "files": {
+            "audio-file": {
+              "name": "shipsite-test-music.wav",
+              "mimeType": "audio/wav",
+              "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
+            }
+          }
+        },
+        {
+          "id": "reject-unreadable",
+          "given": {},
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "couldn’t read"
+            }
+          ],
+          "files": {
+            "audio-file": {
+              "name": "bad.wav",
+              "mimeType": "audio/wav",
+              "base64": ""
+            }
+          },
+          "expectedState": "error"
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Decode and estimate in the visitor’s browser; do not send audio, filename, or excerpt over the network. Use browser audio decoding and a bounded-memory local implementation."
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "The browser estimates BPM and key from a selected audio file, lets the user audition and choose a half-time, original-time, or double-time reading, and copies the confirmed reading with its selected time range."
     ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "Decode and estimate in the visitor’s browser; do not send audio, filename, or excerpt over the network. Use browser audio decoding and a bounded-memory local implementation."
-  }
-],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["The browser estimates BPM and key from a selected audio file, lets the user audition and choose a half-time, original-time, or double-time reading, and copies the confirmed reading with its selected time range."],"requiresAuth":true,"requiresBilling":false},
+    "requiresAuth": true,
+    "requiresBilling": false
+  },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in","payment_platform"]},
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "902fe7ff56d5c518e05500531aeef046458dbecc6c2984f8f476f72c07239bf9",
   "assetPlan": [
-  {
-    "path": "/images/booth-mix.jpg",
-    "subject": "A DJ cues a mixer in a crowded club at night.",
-    "purpose": "",
-    "alt": "A DJ's hands cue a mixer under club lights.",
-    "source": "https://images.pexels.com/photos/5268174/pexels-photo-5268174.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/close-up-shot-of-a-person-playing-a-dj-mixer-5268174/",
-    "license": "pexels-license",
-    "attribution": "Gerritt Tisdale via Pexels",
-    "kind": "decorative",
-    "role": "hero-subject",
-    "route": "/",
-    "sectionId": null,
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "Compact landscape figure below tool, natural club light, no overlay."
-  },
-  {
-    "path": "/images/home-studio.jpg",
-    "subject": "A mixer listens beside audio equipment in a daylight home studio.",
-    "purpose": "",
-    "alt": "A person listens beside audio equipment in daylight.",
-    "source": "https://images.pexels.com/photos/1132146/pexels-photo-1132146.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/black-electronic-keyboard-near-window-1132146/",
-    "license": "pexels-license",
-    "attribution": "Kai Pilger via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/",
-    "sectionId": "how-it-works",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "Wide editorial figure beside explanation, natural light."
-  },
-  {
-    "path": "/images/set-notes.jpg",
-    "subject": "A hand records cue range in a working set notebook.",
-    "purpose": "",
-    "alt": "A hand writes a cue range in a notebook.",
-    "source": "https://images.pexels.com/photos/37860169/pexels-photo-37860169.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/student-taking-notes-in-buenos-aires-classroom-37860169/",
-    "license": "pexels-license",
-    "attribution": "jessica olivella via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/",
-    "sectionId": "close",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "Close landscape crop below closing copy."
-  },
-  {
-    "path": "/images/drummer-cue.jpg",
-    "subject": "A drummer's hands playing a live kit during a changing-tempo passage.",
-    "purpose": "",
-    "alt": "A drummer plays a kit on stage.",
-    "source": "https://images.pexels.com/photos/8512405/pexels-photo-8512405.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/hand-of-drummer-in-pink-light-8512405/",
-    "license": "pexels-license",
-    "attribution": "Big Bag Films via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/",
-    "sectionId": "limits",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "Single wide editorial photo after limits text; no decorative frame."
-  },
-  {
-    "path": "/images/entities/saved-readings.svg",
-    "subject": "Saved readings",
-    "purpose": "",
-    "alt": "Saved readings",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "saved-readings",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/files-per-batch.svg",
-    "subject": "Files per batch",
-    "purpose": "",
-    "alt": "Files per batch",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "files-per-batch",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/batch-exports-per-month.svg",
-    "subject": "Batch exports per month",
-    "purpose": "",
-    "alt": "Batch exports per month",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "batch-exports-per-month",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  }
-],
+    {
+      "path": "/images/booth-mix.jpg",
+      "subject": "A DJ cues a mixer in a crowded club at night.",
+      "purpose": "",
+      "alt": "A DJ's hands cue a mixer under club lights.",
+      "source": "https://images.pexels.com/photos/5268174/pexels-photo-5268174.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/close-up-shot-of-a-person-playing-a-dj-mixer-5268174/",
+      "license": "pexels-license",
+      "attribution": "Gerritt Tisdale via Pexels",
+      "kind": "decorative",
+      "role": "hero-subject",
+      "route": "/",
+      "sectionId": null,
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Compact landscape figure below tool, natural club light, no overlay."
+    },
+    {
+      "path": "/images/home-studio.jpg",
+      "subject": "A mixer listens beside audio equipment in a daylight home studio.",
+      "purpose": "",
+      "alt": "A person listens beside audio equipment in daylight.",
+      "source": "https://images.pexels.com/photos/1132146/pexels-photo-1132146.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/black-electronic-keyboard-near-window-1132146/",
+      "license": "pexels-license",
+      "attribution": "Kai Pilger via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "how-it-works",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Wide editorial figure beside explanation, natural light."
+    },
+    {
+      "path": "/images/set-notes.jpg",
+      "subject": "A hand records cue range in a working set notebook.",
+      "purpose": "",
+      "alt": "A hand writes a cue range in a notebook.",
+      "source": "https://images.pexels.com/photos/37860169/pexels-photo-37860169.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/student-taking-notes-in-buenos-aires-classroom-37860169/",
+      "license": "pexels-license",
+      "attribution": "jessica olivella via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "close",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Close landscape crop below closing copy."
+    },
+    {
+      "path": "/images/drummer-cue.jpg",
+      "subject": "A drummer's hands playing a live kit during a changing-tempo passage.",
+      "purpose": "",
+      "alt": "A drummer plays a kit on stage.",
+      "source": "https://images.pexels.com/photos/8512405/pexels-photo-8512405.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/hand-of-drummer-in-pink-light-8512405/",
+      "license": "pexels-license",
+      "attribution": "Big Bag Films via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "limits",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Single wide editorial photo after limits text; no decorative frame."
+    },
+    {
+      "path": "/images/entities/saved-readings.svg",
+      "subject": "Saved readings",
+      "purpose": "",
+      "alt": "Saved readings",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "saved-readings",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/files-per-batch.svg",
+      "subject": "Files per batch",
+      "purpose": "",
+      "alt": "Files per batch",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "files-per-batch",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/batch-exports-per-month.svg",
+      "subject": "Batch exports per month",
+      "purpose": "",
+      "alt": "Batch exports per month",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "batch-exports-per-month",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
   "recipeCss": ":root{--background:#092f36;--surface:#12444a;--text:#f3fcf8;--accent:#70f0cb;--secondary:#ffbd59;--ink-on-accent:#082d31;--font:Inter,Arial,sans-serif;--heading-font:'Barlow Condensed',Impact,sans-serif;--space-1:8px;--space-2:16px;--space-3:24px;--space-4:40px;--content:1160px;--radius:12px}html{background:var(--background);color:var(--text);font-family:var(--font)}body{margin:0;line-height:1.55}button,input,select,textarea{font:inherit}button:hover{filter:brightness(1.12)}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--secondary);outline-offset:3px}:disabled,[aria-disabled=true]{opacity:.58}*{box-sizing:border-box}img{max-width:100%}@media(max-width:700px){.container{padding-inline:16px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "local-track-reading"
+    "executableCapabilityIds": [
+      "local-track-reading"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;700&display=swap"
   ],
-  "authE2E": false,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;700&display=swap"],
   "ogImage": "/images/booth-mix.jpg",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "Product",
-    "links": [
-      {
-        "label": "BPM Finder",
-        "href": "/"
-      },
-      {
-        "label": "Pricing",
-        "href": "/pricing/"
-      }
-    ]
-  },
-  {
-    "title": "Help",
-    "links": [
-      {
-        "label": "Contact",
-        "href": "/contact/"
-      }
-    ]
-  },
-  {
-    "title": "Trust",
-    "links": [
-      {
-        "label": "Privacy",
-        "href": "/privacy/"
-      },
-      {
-        "label": "Terms",
-        "href": "/terms/"
-      }
+    {
+      "title": "Product",
+      "links": [
+        {
+          "label": "BPM Finder",
+          "href": "/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        }
+      ]
+    },
+    {
+      "title": "Help",
+      "links": [
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "Trust",
+      "links": [
+        {
+          "label": "Privacy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms",
+          "href": "/terms/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "BPM Finder is an independent site run by its owner and is not affiliated with any music services mentioned.",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in",
+      "payment_platform"
     ]
   }
-],
-  "footerNote": "BPM Finder is an independent site run by its owner and is not affiliated with any music services mentioned."
 }

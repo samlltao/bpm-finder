@@ -121,15 +121,17 @@ export default {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const pathname = new URL(request.url).pathname;
-    const response = pathname === '/api/_site/contact'
-      ? await receiveContact(request, env)
-      : pathname.startsWith('/api/auth/')
-        ? await handleAuth(request, env)
-        : pathname === '/api/readings' || pathname.startsWith('/api/readings/')
-          ? await handleReadings(request, env)
-          : pathname.startsWith('/api/batches/')
-            ? await handleBatches(request, env)
-            : await env.ASSETS.fetch(request);
+    const response = pathname === '/api/_site/events'
+      ? await receiveEvent(request, env)
+      : pathname === '/api/_site/contact'
+        ? await receiveContact(request, env)
+        : pathname.startsWith('/api/auth/')
+          ? await handleAuth(request, env)
+          : pathname === '/api/readings' || pathname.startsWith('/api/readings/')
+            ? await handleReadings(request, env)
+            : pathname.startsWith('/api/batches/')
+              ? await handleBatches(request, env)
+              : await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
     if (cacheControl) headers.set("Cache-Control", cacheControl);
