@@ -168,5 +168,31 @@
         "format": "webp"
       }
     ]
+  },
+  "/images/tempo-drift.png": {
+    "width": 960,
+    "height": 360,
+    "variants": [
+      {
+        "src": "/images/derived/tempo-drift.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/tempo-drift.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/tempo-drift.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/tempo-drift.w960.webp",
+        "width": 960,
+        "format": "webp"
+      }
+    ]
   }
 }
