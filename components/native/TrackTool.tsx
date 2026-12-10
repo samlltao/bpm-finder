@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { estimateTrack, type TrackEstimate } from '../../lib/track-analysis';
-import { newAttemptId, reportSiteEvent } from '../../lib/site-events';
+import { newAttemptId, reportSiteEvent, type UpgradeReason } from '../../lib/site-events';
 import type { UiStrings } from '../../lib/ui-strings';
 
 const ratios = { half: .5, original: 1, double: 2 };
@@ -36,7 +36,31 @@ function passageAudio(buffer: AudioBuffer, start: number, seconds: number): Blob
   return new Blob([wav], { type: 'audio/wav' });
 }
 
-export function TrackTool({ t }: { t: UiStrings }) {
+function LimitNotice({ reason, upgradesAvailable }: { reason: UpgradeReason; upgradesAvailable: boolean }) {
+  const notice = useRef<HTMLDivElement>(null);
+  const reported = useRef(false);
+  useEffect(() => {
+    const node = notice.current;
+    if (!upgradesAvailable || !node || reported.current) return;
+    const observer = new IntersectionObserver(entries => {
+      if (reported.current || !entries.some(entry => entry.isIntersecting && entry.intersectionRatio > 0)) return;
+      reported.current = true;
+      observer.disconnect();
+      reportSiteEvent({ name: 'paywall_shown', props: { reason } });
+    });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [reason, upgradesAvailable]);
+  return <div ref={notice}>
+    <p role="status">{reason === 'cloud_saved_readings'
+      ? upgradesAvailable ? 'Free readings stay on this device. Upgrade to save readings to the cloud.' : 'Cloud saving isn’t available yet. Your reading stays on this device.'
+      : upgradesAvailable ? 'Free checks handle one file at a time. Upgrade to check files in batches.' : 'Batch checking isn’t available yet. Choose one file at a time.'}</p>
+    {upgradesAvailable && <a className="button secondary" href="/pricing/">See upgrade options</a>}
+  </div>;
+}
+
+export function TrackTool({ t, upgradesAvailable = false }: { t: UiStrings; upgradesAvailable?: boolean }) {
+  const [limitReason, setLimitReason] = useState<UpgradeReason | null>(null);
   const picker = useRef<HTMLInputElement>(null);
   const resultElement = useRef<HTMLElement>(null);
   const audio = useRef<HTMLAudioElement>(null);
@@ -78,6 +102,7 @@ export function TrackTool({ t }: { t: UiStrings }) {
   }, [result]);
 
   function choose(next?: File) {
+    setLimitReason(null);
     exampleJob.current?.abort();
     setExampleLoading(false);
     setExampleError(false);
@@ -94,6 +119,15 @@ export function TrackTool({ t }: { t: UiStrings }) {
     setStart('0');
     setMode('original');
     setState('idle');
+  }
+
+  function chooseFiles(files: FileList | null) {
+    if (!files?.length) return;
+    if (files.length > 1) {
+      setLimitReason('single_file_batch_limit');
+      return;
+    }
+    choose(files[0]);
   }
 
   async function loadExample() {
@@ -195,9 +229,9 @@ export function TrackTool({ t }: { t: UiStrings }) {
   }
 
   return <form id="tool" className="instrument" data-capability="local-track-reading" data-operation="tool-spec" data-state={state === 'done' ? 'success' : state} onSubmit={event => { event.preventDefault(); void run(); }} noValidate>
-    <div className={`upload-bay${dragging ? ' drag-over' : ''}`} onDragOver={event => { event.preventDefault(); setDragging(true); }} onDragLeave={() => setDragging(false)} onDrop={event => { event.preventDefault(); setDragging(false); if (event.dataTransfer.files[0]) { if (picker.current) picker.current.value = ''; choose(event.dataTransfer.files[0]); } }}>
+    <div className={`upload-bay${dragging ? ' drag-over' : ''}`} onDragOver={event => { event.preventDefault(); setDragging(true); }} onDragLeave={() => setDragging(false)} onDrop={event => { event.preventDefault(); setDragging(false); if (event.dataTransfer.files[0]) { if (picker.current) picker.current.value = ''; chooseFiles(event.dataTransfer.files); } }}>
       <label htmlFor="audio-file">{t.toolChoose}</label>
-      <input id="audio-file" name="audio-file" type="file" ref={picker} accept="audio/*,.wav,.mp3,.m4a,.flac,.ogg" data-tool-input="audio-file" onChange={event => choose(event.currentTarget.files?.[0])} />
+      <input id="audio-file" name="audio-file" type="file" multiple ref={picker} accept="audio/*,.wav,.mp3,.m4a,.flac,.ogg" data-tool-input="audio-file" onChange={event => { chooseFiles(event.currentTarget.files); event.currentTarget.value = ''; }} />
       {error && error !== t.toolRangeError && <p role="alert" data-tool-error>{error}</p>}
     </div>
     <div className="pulse-rail" aria-hidden="true"><svg viewBox="0 0 640 48" preserveAspectRatio="none"><path d="M0 24H114l8-6 7 11 8-5h79l7-9 7 19 8-10h78l8-18 7 36 9-18h78l8-10 7 20 9-10h79l7-6 7 11 8-5h114" fill="none" stroke="currentColor" strokeWidth="2" vectorEffect="non-scaling-stroke" /></svg></div>
@@ -207,6 +241,7 @@ export function TrackTool({ t }: { t: UiStrings }) {
     </div>
     {error === t.toolRangeError && <p role="alert" data-tool-error>{error}</p>}
     <p className="tool-hint">{t.toolLocal}</p>
+    {limitReason === 'single_file_batch_limit' && <LimitNotice reason={limitReason} upgradesAvailable={upgradesAvailable} />}
     <div className="track-example">
       <button type="button" className="example-link" data-shipsite-example disabled={exampleLoading || busy} aria-busy={exampleLoading} onClick={() => void loadExample()}>{exampleLoading ? t.toolExampleLoading : t.toolExample}</button>
       <small data-shipsite-example-credit><a href="https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400011">{t.toolExampleCredit}</a> <a href="https://creativecommons.org/licenses/by/4.0/">{t.toolExampleLicense}</a></small>
@@ -226,7 +261,11 @@ export function TrackTool({ t }: { t: UiStrings }) {
         <label>{t.toolMode}<select name="tempo-mode" data-tool-input="tempo-mode" value={mode} onChange={event => { setMode(event.currentTarget.value as Mode); setConfirmed(false); setNotice(''); }}><option value="half">{t.toolHalf}</option><option value="original">{t.toolOriginal}</option><option value="double">{t.toolDouble}</option></select></label>
         <button className="button secondary" type="button" onClick={() => void confirm()}>{t.toolConfirm}</button>
       </div>
-      {confirmed && <p className="confirmed-reading"><strong>{t.toolReading}:</strong> {reading}</p>}
+      {confirmed && <>
+        <p className="confirmed-reading"><strong>{t.toolReading}:</strong> {reading}</p>
+        <button className="button quiet" type="button" onClick={() => setLimitReason('cloud_saved_readings')}>Save reading to cloud</button>
+        {limitReason === 'cloud_saved_readings' && <LimitNotice reason={limitReason} upgradesAvailable={upgradesAvailable} />}
+      </>}
       {notice && <p role="status">{notice}</p>}
     </section>}
   </form>;

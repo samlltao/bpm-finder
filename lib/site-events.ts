@@ -1,8 +1,11 @@
+export type UpgradeReason = 'cloud_saved_readings' | 'single_file_batch_limit';
+
 export type SiteEvent =
   | { name: 'page_view'; props: { entrance: boolean } }
   | { name: 'task_start' | 'task_complete'; props: { attempt_id: string } }
   | { name: 'task_error'; props: { attempt_id: string; reason: 'invalid_offset' | 'decode_error' | 'analysis_error' } }
-  | { name: 'export' };
+  | { name: 'export' }
+  | { name: 'paywall_shown'; props: { reason: UpgradeReason } };
 
 declare global {
   interface Window {
