@@ -26,6 +26,17 @@ function CountingMedia() {
   </div>;
 }
 
+function GuideFigure({ src, alt }: { src: string; alt: string }) {
+  const image = imageDerivatives(src);
+  return <figure className="beat-figure">
+    <picture>
+      {image?.sources.map(source => <source key={source.type} {...source} sizes="(min-width: 768px) 720px, 94vw" />)}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={src} alt={alt} width={image?.width ?? 960} height={image?.height ?? 360} loading="lazy" decoding="async" />
+    </picture>
+  </figure>;
+}
+
 export default function HomePage({ content, config, route }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
   const review = content.reviewedAt;
@@ -54,14 +65,12 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
           <Container>
             <h2>{section.title}</h2>
             <p>{renderCopy(section.body)}</p>
+            {section.id === 'limits' && <GuideFigure src="/images/tempo-drift.png" alt="Across the planned overlap, beat marks are closer together in the second passage than in the first, indicating a faster tempo." />}
             {section.steps?.map((step, stepIndex) => <article key={step.title}>
               <h3>{step.title}</h3><p>{renderCopy(step.body)}</p>
               {section.id === 'how-it-works' && stepIndex === 0 && <CountingMedia />}
               {section.id === 'how-it-works' && stepIndex === 1 && (
-                <figure className="beat-figure">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src="/images/beat-count.png" alt="Over the same passage, Half-time marks two beats, Original-time marks four, and Double-time marks eight." width={960} height={360} loading="lazy" decoding="async" />
-                </figure>
+                <GuideFigure src="/images/beat-count.png" alt="Over the same passage, Half-time marks two beats, Original-time marks four, and Double-time marks eight." />
               )}
             </article>)}
             {section.items?.map(item => <article key={item.title}><h3>{item.title}</h3><p>{renderCopy(item.body)}</p></article>)}
