@@ -51,7 +51,7 @@
 .page-intro { padding-block: clamp(36px, 7vw, 88px) 28px; }
 .page-intro p, .pricing-section > p, .pricing-section article p { max-inline-size: 65ch; }
 .price-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-block-start: 24px; }
-.price-options article { background: color-mix(in srgb, currentColor 6%, transparent); border-radius: 12px; padding: 22px; }
+.price-options article { background: color-mix(in srgb, currentColor 6%, transparent); border-radius: 12px; padding-block: 22px; padding-inline: var(--space-related, 12px); }
 .plan-table { overflow-x: auto; margin-block-start: 24px; }
 .plan-table table { width: 100%; border-collapse: collapse; text-align: left; font-variant-numeric: tabular-nums; }
 .plan-table :is(th,td) { padding: 12px; border-block-end: 1px solid currentColor; }
