@@ -1,3 +1,4 @@
+import siteConfig from '../../lib/site-config.json';
 import type { NativeRouteProps } from './registry';
 import { SiteHeader, SiteFooter } from '../site/SiteChrome';
 import { Container } from '../Layout';
@@ -53,7 +54,7 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
         <section className="hero">
           <h1>{content.h1}</h1>
           <p>{renderCopy(content.heroText ?? '')}</p>
-          <TrackTool t={t} />
+          <TrackTool upgradesAvailable={siteConfig.publicSalesAllowed === true} t={t} />
         </section>
       </Container>
       <div className="below">
