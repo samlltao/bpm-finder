@@ -1,0 +1,142 @@
+{
+  "title": "BPM Finder | Free Tempo and Key Check for Audio Files",
+  "description": "Use BPM Finder free to estimate tempo and key from an audio file, listen to the passage you plan to mix, and copy your reading with its time range.",
+  "h1": "BPM Finder for Your Audio",
+  "heroText": "Find a song’s beats per minute, then check the pulse with a metronome and apply it to practice or mixing. Free, private BPM and key estimates; no account needed.",
+  "ctas": [
+    {
+      "label": "Check my track",
+      "href": "/#tool",
+      "primary": true
+    },
+    {
+      "label": "See how to count",
+      "href": "/#how-it-works",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How to Count",
+      "body": "Music tempo is measured in beats per minute (BPM): the number of steady pulses in sixty seconds. Follow the beat you would tap your foot to, not every note or drum hit. To check by hand, count pulses for 15 seconds and multiply by four, then set a metronome to that BPM and listen for the clicks to line up with the accents. [Open Music Theory’s guide to simple meter](https://viva.pressbooks.pub/openmusictheory/chapter/simple-meter/) explains how several notes can fit into one beat.",
+      "steps": [
+        {
+          "title": "Start where you’ll mix",
+          "body": "Choose the actual edit you plan to play. Leave Start (seconds) at zero to check the opening, or enter the position of your cue and choose Analyze track. For a cue at 1:15, enter 75. BPM Finder checks up to 30 seconds from that point, or to the end of the file if less remains. Check the time range beside the result. For practice, set a metronome to the reading and start with a passage you can play cleanly; lower the tempo if you lose the pulse, then build up in small steps."
+        },
+        {
+          "title": "Count against the accents",
+          "body": "Choose Play passage to hear the section that produced the estimate. Try Original-time first. At 140 BPM, Half-time shows 70 and Double-time shows 280. Those settings change the count, not the playback speed or the key. If the hi-hat moves twice as fast as the beat you want to mix on, try the slower count and listen for the accents that repeat. Choose Confirm and copy reading once the count fits."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "When the Beat Drifts",
+      "body": "A tempo estimate describes the selected passage, not a beat grid for the whole song. A live drummer can speed up slightly between a verse and a chorus; an edit can change tempo at a cut. To check for drift, analyze a passage at the beginning of the planned overlap, then change the start time and analyze a passage closer to its end. If the two counts differ, listen to each passage before deciding whether one tempo will work for the transition.",
+      "items": [
+        {
+          "title": "Sparse openings",
+          "body": "An opening with isolated hits can make occasional accents sound like the main pulse. If the tool marks the tempo uncertain, try a section with a repeating drum or bass pattern. If that section is not the one you’ll mix, note the difference so you don’t mistake its reading for the intro’s."
+        },
+        {
+          "title": "An unexpected reading",
+          "body": "If the number is about twice or half what you counted, check the Tempo reading setting before trying a new file. If neither setting fits, [tell us which passage you checked](/contact/), what result appeared, and where you hear the main accents. You don’t need to send the recording to report a problem."
+        }
+      ]
+    },
+    {
+      "id": "close",
+      "title": "Ready to Check a Track?",
+      "body": "Start with the passage you plan to mix."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Which files can I analyze?",
+      "answer": "Use a complete audio file that your browser can decode. MP3 or WAV is a good starting point if another format doesn’t open. [MDN’s decoding reference](https://developer.mozilla.org/en-US/docs/Web/API/BaseAudioContext/decodeAudioData) explains why the decoder needs a complete file even when you analyze only one passage. If the file itself stops playing halfway through, try a fresh copy."
+    },
+    {
+      "question": "Where is the recording analyzed?",
+      "answer": "Analysis and passage playback run in your browser without uploading the file. See the [privacy policy](/privacy/) for what stays on your device and what the site measures separately."
+    },
+    {
+      "question": "Where should I start my beat grid?",
+      "answer": "Start on the first beat of a bar you can pick out by ear. Listen for a repeating bass line or drum pattern to start over, then use that beat to anchor the timing marks in your mixing software. A BPM number tells you how far apart the marks should be, not where the first mark belongs."
+    },
+    {
+      "question": "How should I use the key estimate?",
+      "answer": "Use it as a starting point for checking harmony. A key such as C major names a tonal center, as the [guide to major scales](https://viva.pressbooks.pub/openmusictheory/chapter/major-scales/) illustrates. If a track changes key, check the passage you’ll overlap. Listen to both tracks together before deciding whether the melodies work in the transition."
+    },
+    {
+      "question": "Where should I put the copied reading?",
+      "answer": "Paste it next to the recording name in your set notes. The plain-text reading includes tempo, key, the selected count, and the analyzed time range. If clipboard access is unavailable, you can select the confirmed reading on the page and copy it manually. Add the edit name if you use several versions of the same song. See the [terms for using recordings](/terms/)."
+    }
+  ],
+  "reviewedAt": "2026-12-06",
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://site.example/#app",
+        "url": "https://site.example/",
+        "name": "BPM Finder",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web browser",
+        "offers": {
+          "@type": "Offer",
+          "price": 0,
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://site.example/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Which files can I analyze?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use an audio file your browser can read. Browser audio decoding needs a complete file, as <a href=\"https://developer.mozilla.org/en-US/docs/Web/API/BaseAudioContext/decodeAudioData\">MDN’s decoding reference</a> explains. If your file stops playing halfway through, try a fresh copy of the original."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where is the recording analyzed?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Analysis runs in your browser. If you are working with a collaborator’s recording, see the <a href=\"https://site.example/privacy/\">privacy policy</a> for what happens when you reset the page and what the site measures."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where should I start my beat grid?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Start on the first beat of a bar you can pick out by ear. Listen for a repeating bass line or drum pattern to start over, then use that beat to anchor the timing marks in your mixing software."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How should I use the key estimate?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Treat it as a starting point for checking harmony. A key such as C major names a tonal center, as the <a href=\"https://viva.pressbooks.pub/openmusictheory/chapter/major-scales/\">guide to major scales</a> illustrates. Listen to the two passages together before committing to a transition."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where should I put the copied reading?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Paste it next to the recording name in your set notes. If you keep several edits of the same song, add the version name so a collaborator can pull up the right cut. See <a href=\"https://site.example/terms/\">terms for using recordings</a>."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

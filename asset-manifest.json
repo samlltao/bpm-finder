@@ -1,0 +1,14 @@
+{
+  "available": [
+    "/images/beat-count.png",
+    "/images/booth-mix.jpg",
+    "/images/drummer-cue.jpg",
+    "/images/home-studio.jpg",
+    "/images/set-notes.jpg",
+    "/images/vision-manifest.json",
+    "/images/entities/saved-readings.svg",
+    "/images/entities/files-per-batch.svg",
+    "/images/entities/batch-exports-per-month.svg"
+  ],
+  "missing": []
+}

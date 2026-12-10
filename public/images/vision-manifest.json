@@ -1,0 +1,122 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-06T16:44:49.427Z",
+  "assets": {
+    "/images/booth-mix.jpg": {
+      "path": "/images/booth-mix.jpg",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A DJ's hands operate a mixer and turntable in a dim club lit by warm, colored lights.",
+      "subjectTags": [
+        "dj",
+        "mixer",
+        "turntable",
+        "club",
+        "hands",
+        "nightlife"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 78,
+      "suitableRoles": [
+        "atmospheric-background",
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-06T16:44:49.427Z",
+      "sourceEtag": "d27a5347ecd143d7387a845a5706c45c"
+    },
+    "/images/drummer-cue.jpg": {
+      "path": "/images/drummer-cue.jpg",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A drummer's hand holds a drumstick over a drum kit under bright magenta and purple stage lighting.",
+      "subjectTags": [
+        "drummer",
+        "drum kit",
+        "hand",
+        "drumstick",
+        "stage",
+        "colored lights"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 86,
+      "suitableRoles": [
+        "atmospheric-background",
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-06T16:44:49.427Z",
+      "sourceEtag": "223acb8375615752b5dbd9bfeeeb80aa"
+    },
+    "/images/home-studio.jpg": {
+      "path": "/images/home-studio.jpg",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A keyboard and audio equipment sit in front of open windows, with two potted plants in daylight.",
+      "subjectTags": [
+        "keyboard",
+        "audio equipment",
+        "home studio",
+        "plants",
+        "window",
+        "daylight"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "atmospheric-background",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-06T16:44:49.427Z",
+      "sourceEtag": "96dccaa7f0e08611c96ca51c15b6883f"
+    },
+    "/images/set-notes.jpg": {
+      "path": "/images/set-notes.jpg",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A person writes with an orange pen in an open graph-paper notebook resting on a chair.",
+      "subjectTags": [
+        "handwriting",
+        "notebook",
+        "pen",
+        "hand",
+        "notes",
+        "chair"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 82,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-06T16:44:49.427Z",
+      "sourceEtag": "38d872150515f7e7f713b62fdeba6976"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-06T16:44:49.427Z"
+  }
+}
