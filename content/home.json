@@ -2,7 +2,7 @@
   "title": "BPM Finder | Free Tempo and Key Check for Audio Files",
   "description": "Use BPM Finder free to estimate tempo and key from an audio file, listen to the passage you plan to mix, and copy your reading with its time range.",
   "h1": "BPM Finder for Your Audio",
-  "heroText": "BPM Finder estimates the tempo and song key of an audio file. Listen before you settle on a reading, then copy it with the selected time range for your mix notes. It's free for one track at a time, with no account needed.",
+  "heroText": "Find a song’s beats per minute, then check the pulse with a metronome and apply it to practice or mixing. Free, private BPM and key estimates; no account needed.",
   "ctas": [
     {
       "label": "Check my track",
@@ -19,11 +19,11 @@
     {
       "id": "how-it-works",
       "title": "How to Count",
-      "body": "Tempo is measured in beats per minute (BPM). Count the steady pulse you would tap your foot to, not every note or drum hit. [Open Music Theory’s guide to simple meter](https://viva.pressbooks.pub/openmusictheory/chapter/simple-meter/) shows how several notes can fit into a single beat.",
+      "body": "Music tempo is measured in beats per minute (BPM): the number of steady pulses in sixty seconds. Follow the beat you would tap your foot to, not every note or drum hit. To check by hand, count pulses for 15 seconds and multiply by four, then set a metronome to that BPM and listen for the clicks to line up with the accents. [Open Music Theory’s guide to simple meter](https://viva.pressbooks.pub/openmusictheory/chapter/simple-meter/) explains how several notes can fit into one beat.",
       "steps": [
         {
           "title": "Start where you’ll mix",
-          "body": "Choose the actual edit you plan to play. Leave Start (seconds) at zero to check the opening, or enter the position of your cue and choose Analyze track. For a cue at 1:15, enter 75. BPM Finder checks up to 30 seconds from that point, or to the end of the file if less remains. Check the time range beside the result before you use it in your notes."
+          "body": "Choose the actual edit you plan to play. Leave Start (seconds) at zero to check the opening, or enter the position of your cue and choose Analyze track. For a cue at 1:15, enter 75. BPM Finder checks up to 30 seconds from that point, or to the end of the file if less remains. Check the time range beside the result. For practice, set a metronome to the reading and start with a passage you can play cleanly; lower the tempo if you lose the pulse, then build up in small steps."
         },
         {
           "title": "Count against the accents",
