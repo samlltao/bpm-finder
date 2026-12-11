@@ -3,6 +3,7 @@
   "description": "Find a drum loop’s BPM from its full duration and beat count, then check the same audio file by ear to tell main beats from faster subdivisions.",
   "h1": "How to Find the BPM of a Drum Loop",
   "heroText": "Count the loop’s main beats, measure one full repeat, and calculate its tempo. Then check the same section by ear to make sure you’re following the main pulse.",
+  "reviewedAt": "2026-12-11",
   "ctas": [
     {
       "label": "Check the same audio file",
@@ -25,6 +26,16 @@
       "id": "worked-example",
       "title": "Worked example",
       "body": "For a loop with 8 main beats lasting 4 seconds, the hand calculation is 8 ÷ 4 × 60 = 120 BPM. This is a hand calculation, not a tool reading."
+    },
+    {
+      "id": "verify-the-loop-length",
+      "title": "Verify the loop length",
+      "body": "Set your project to the BPM you calculated, turn off time stretching for the clip, and line up the start of the loop with a bar line. Place a few copies end to end and play them with the metronome. If each new copy starts a little later than the expected click, the clip is longer than the space you gave it; if it starts earlier, the clip is shorter. Check the clip boundaries and your beat count before rounding the tempo. A small timing difference is easier to hear after several repeats than after one."
+    },
+    {
+      "id": "confirm-the-first-beat",
+      "title": "Find the first beat if the loop starts early",
+      "body": "A loop can open with a pickup, such as a quick snare hit just before beat one. If the metronome and drums stay the same distance apart on every repeat, the tempo may already be right. Move the clip so the first strong beat lands on the click and listen again. A fixed offset points to alignment; an offset that grows with every repeat points to a mismatch in length or tempo."
     },
     {
       "id": "check-the-pulse",
