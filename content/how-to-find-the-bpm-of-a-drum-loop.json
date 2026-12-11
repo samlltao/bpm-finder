@@ -1,0 +1,35 @@
+{
+  "title": "How to Find the BPM of a Drum Loop | BPM Finder",
+  "description": "Find a drum loop’s BPM from its full duration and beat count, then check the same audio file by ear to tell main beats from faster subdivisions.",
+  "h1": "How to Find the BPM of a Drum Loop",
+  "heroText": "Count the loop’s main beats, measure one full repeat, and calculate its tempo. Then check the same section by ear to make sure you’re following the main pulse.",
+  "ctas": [
+    {
+      "label": "Check the same audio file",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "find-one-repeat",
+      "title": "Find one full repeat",
+      "body": "Mark the loop from the start of its pattern to the equivalent point where the pattern begins again. Leave out silence added before or after the loop, but keep rests that are part of the pattern."
+    },
+    {
+      "id": "count-main-beats",
+      "title": "Count the main beats",
+      "body": "Count the beats you would tap along to, not every drum hit or faster subdivision. Divide the beat count by the full loop duration in seconds, then multiply by 60 to get beats per minute."
+    },
+    {
+      "id": "worked-example",
+      "title": "Worked example",
+      "body": "For a loop with 8 main beats lasting 4 seconds, the hand calculation is 8 ÷ 4 × 60 = 120 BPM. This is a hand calculation, not a tool reading."
+    },
+    {
+      "id": "check-the-pulse",
+      "title": "Check the pulse against the audio",
+      "body": "Select the same audio file on the homepage for local analysis. Compare the hand calculation with the tempo estimate for the same time range, then replay that section. Check the half-time and double-time candidates against the main pulse you hear; the right count follows the beats you would tap to, rather than the faster subdivisions."
+    }
+  ]
+}
