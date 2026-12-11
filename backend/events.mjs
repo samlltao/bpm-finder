@@ -1,6 +1,6 @@
 const pages = new Set(['/', '/pricing/', '/contact/', '/privacy/', '/terms/']);
 const fields = {
-  page_view: ['entrance'], task_start: ['attempt_id', 'retry'], task_complete: ['attempt_id'],
+  file_select: [], page_view: ['entrance'], task_start: ['attempt_id', 'retry'], task_complete: ['attempt_id'],
   task_error: ['attempt_id', 'reason'], export: [], price_view: [], paywall_shown: [],
   tool_job: ['outcome', 'reason', 'ms', 'lane', 'dur_s', 'fmt', 'next'],
 };

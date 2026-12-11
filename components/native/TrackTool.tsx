@@ -128,6 +128,7 @@ export function TrackTool({ t, upgradesAvailable = false }: { t: UiStrings; upgr
       return;
     }
     choose(files[0]);
+    reportSiteEvent({ name: 'file_select' });
   }
 
   async function loadExample() {
