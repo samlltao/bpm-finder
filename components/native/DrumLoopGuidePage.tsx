@@ -10,6 +10,12 @@ export default function DrumLoopGuidePage({ content, config, route }: NativeRout
       <header className="page-intro">
         <h1>{content.h1}</h1>
         <p>{renderCopy(content.heroText)}</p>
+        {content.reviewedAt && <p className="checked-date">
+          Last updated: <time dateTime={content.reviewedAt} itemProp="dateModified">{new Intl.DateTimeFormat(config.language, {
+            dateStyle: 'long',
+            timeZone: 'UTC',
+          }).format(new Date(content.reviewedAt))}</time>
+        </p>}
       </header>
       <article className="page-content">
         {content.sections.map(section => <section key={section.id} id={section.id} className="copy-section">
