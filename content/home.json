@@ -19,7 +19,7 @@
     {
       "id": "how-it-works",
       "title": "How to Count",
-      "body": "Music tempo is measured in beats per minute (BPM): the number of steady pulses in sixty seconds. Follow the beat you would tap your foot to, not every note or drum hit. To check by hand, count pulses for 15 seconds and multiply by four, then set a metronome to that BPM and listen for the clicks to line up with the accents. [Open Music Theory’s guide to simple meter](https://viva.pressbooks.pub/openmusictheory/chapter/simple-meter/) explains how several notes can fit into one beat.",
+      "body": "Music tempo is measured in beats per minute (BPM): the number of steady pulses in sixty seconds. Follow the beat you would tap your foot to, not every note or drum hit. To check by hand, count pulses for 15 seconds and multiply by four, then set a metronome to that BPM and listen for the clicks to line up with the accents. [Open Music Theory’s guide to simple meter](https://viva.pressbooks.pub/openmusictheory/chapter/simple-meter/) explains how several notes can fit into one beat. For a repeating drum pattern, see [how to find the BPM of a drum loop](/how-to-find-the-bpm-of-a-drum-loop/) using its full duration.",
       "steps": [
         {
           "title": "Start where you’ll mix",

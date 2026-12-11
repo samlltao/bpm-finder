@@ -152,6 +152,17 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-06"
+    },
+    {
+      "path": "/how-to-find-the-bpm-of-a-drum-loop/",
+      "contentKey": "how-to-find-the-bpm-of-a-drum-loop",
+      "role": "guide",
+      "title": "How to Find the BPM of a Drum Loop",
+      "description": "Find a drum loop’s BPM from its full duration and beat count, then check the same audio file by ear to tell main beats from faster subdivisions.",
+      "index": true,
+      "navLabel": "Drum Loop BPM Guide",
+      "lastModified": "2026-12-11",
+      "canonical": "/how-to-find-the-bpm-of-a-drum-loop/"
     }
   ],
   "nav": [
@@ -754,6 +765,10 @@
         {
           "label": "Pricing",
           "href": "/pricing/"
+        },
+        {
+          "label": "Drum Loop BPM Guide",
+          "href": "/how-to-find-the-bpm-of-a-drum-loop/"
         }
       ]
     },
