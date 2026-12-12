@@ -2,8 +2,8 @@
   "title": "How to Find the BPM of a Drum Loop | BPM Finder",
   "description": "Find a drum loop’s BPM from its full duration and beat count, then check the same audio file by ear to tell main beats from faster subdivisions.",
   "h1": "How to Find the BPM of a Drum Loop",
-  "heroText": "Count the loop’s main beats, measure one full repeat, and calculate its tempo. Then check the same section by ear to make sure you’re following the main pulse.",
-  "reviewedAt": "2026-12-11",
+  "heroText": "Count the loop’s main beats and time complete repeats to calculate its tempo. Then analyze the same audio and check the result against the steady pulse you hear.",
+  "reviewedAt": "2026-12-12",
   "ctas": [
     {
       "label": "Check the same audio file",
@@ -14,33 +14,33 @@
   "sections": [
     {
       "id": "find-one-repeat",
-      "title": "Find one full repeat",
-      "body": "Mark the loop from the start of its pattern to the equivalent point where the pattern begins again. Leave out silence added before or after the loop, but keep rests that are part of the pattern."
+      "title": "Find the loop boundaries",
+      "body": "Listen until you can hear where the pattern comes back around, then mark its downbeat: beat one of the pattern. A pickup, such as a quick snare hit before beat one, is not the start. Measure from one downbeat to the matching downbeat after one or more complete repeats. Leave out silence added before or after the loop, but keep rests that belong to the pattern."
     },
     {
       "id": "count-main-beats",
       "title": "Count the main beats",
-      "body": "Count the beats you would tap along to, not every drum hit or faster subdivision. Divide the beat count by the full loop duration in seconds, then multiply by 60 to get beats per minute."
+      "body": "Tap along at the pace you would count out loud. Fast hi-hats may land between taps, while a rest may leave a tap with no drum hit at all. Count every beat in the complete repeats, not every sound. Multiply the beat count by 60 and divide by the elapsed time in seconds to get beats per minute."
     },
     {
       "id": "worked-example",
       "title": "Worked example",
-      "body": "For a loop with 8 main beats lasting 4 seconds, the hand calculation is 8 ÷ 4 × 60 = 120 BPM. This is a hand calculation, not a tool reading."
+      "body": "Suppose you have four complete four-beat loops. From the first downbeat to the matching downbeat that starts the fifth loop is 8.0 seconds. Four loops of four beats give you 16 beats, so 16 × 60 ÷ 8.0 = 120 BPM. The last downbeat marks the end of the measurement; it is not an extra beat. This is the hand calculation, not a tool reading."
     },
     {
       "id": "verify-the-loop-length",
-      "title": "Verify the loop length",
-      "body": "Set your project to the BPM you calculated, turn off time stretching for the clip, and line up the start of the loop with a bar line. Place a few copies end to end and play them with the metronome. If each new copy starts a little later than the expected click, the clip is longer than the space you gave it; if it starts earlier, the clip is shorter. Check the clip boundaries and your beat count before rounding the tempo. A small timing difference is easier to hear after several repeats than after one."
+      "title": "Verify the loop length in your project",
+      "body": "Set your project to the calculated BPM, turn off time stretching, and line up the loop’s downbeat with a bar line. Play several copies end to end with the metronome. If each new copy starts a little later than the expected click, the clip is longer than the space you gave it; if it starts earlier, the clip is shorter. Small timing differences are easier to hear over several repeats."
     },
     {
       "id": "confirm-the-first-beat",
-      "title": "Find the first beat if the loop starts early",
-      "body": "A loop can open with a pickup, such as a quick snare hit just before beat one. If the metronome and drums stay the same distance apart on every repeat, the tempo may already be right. Move the clip so the first strong beat lands on the click and listen again. A fixed offset points to alignment; an offset that grows with every repeat points to a mismatch in length or tempo."
+      "title": "Verify the measurement boundaries",
+      "body": "If the metronome and drums stay the same distance apart on every repeat, the tempo may already be right. Align the downbeat, rather than a pickup, with the click and listen again. A fixed offset points to alignment; an offset that grows with every repeat points to a mismatch in length or tempo. If leading silence, a partial loop, or misaligned boundaries distorted your count, remeasure between matching downbeats and recalculate before rounding."
     },
     {
       "id": "check-the-pulse",
-      "title": "Check the pulse against the audio",
-      "body": "Select the same audio file on the homepage for local analysis. Compare the hand calculation with the tempo estimate for the same time range, then replay that section. Check the half-time and double-time candidates against the main pulse you hear; the right count follows the beats you would tap to, rather than the faster subdivisions."
+      "title": "Compare with the same audio",
+      "body": "Analyze the same audio file with BPM Finder on the homepage. Compare its estimate with your hand calculation, then replay the measured passage. If the detected tempo is half or double what you calculated, tap along to the steady pulse. For a 120 BPM calculation, 60 BPM would mark every other beat and 240 BPM would mark subdivisions. Use the count that matches the beats you hear."
     }
   ]
 }
