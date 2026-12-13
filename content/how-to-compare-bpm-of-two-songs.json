@@ -1,0 +1,56 @@
+{
+  "title": "How to Compare BPM of Two Songs | BPM Finder",
+  "description": "Learn how to compare BPM of two songs: choose matching sections, check half-time and double-time readings, then verify the transition by ear.",
+  "h1": "How to Compare BPM of Two Songs",
+  "heroText": "Compare the same kind of musical passage in both recordings, check each BPM reading against the pulse you hear, and listen to the exact transition before you commit to a tempo relationship.",
+  "ctas": [
+    {
+      "label": "Analyze both audio files",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "choose-representative-sections",
+      "title": "Choose representative sections",
+      "body": "Start with a stable passage from each song: one where the main pulse is clear and the tempo is not changing. Choose sections that serve the transition you are planning, rather than comparing an intro, fill, breakdown, or silence in one song with a full beat pattern in the other. If you are checking a drum loop first, the guide to [finding the BPM of a drum loop](/how-to-find-the-bpm-of-a-drum-loop/) explains how to identify matching loop boundaries."
+    },
+    {
+      "id": "analyze-both-sections",
+      "title": "Analyze both sections the same way",
+      "body": "Use the same BPM Finder process for both audio files. Select a time range that contains a representative passage, then read the tempo estimate for that range. Keep the approach consistent: do not use a long, steady section for one song and a short or irregular section for the other, because the readings will be harder to compare fairly."
+    },
+    {
+      "id": "compare-the-readings",
+      "title": "Compare the BPM readings",
+      "body": "Place the two beats-per-minute results side by side and ask whether their difference is practical for the transition you want. A small difference may be manageable with a gradual change, while a larger difference may require a different arrangement or transition point. The useful question is not only whether the numbers match, but whether the two passages can move into each other without making the beat feel forced.",
+      "items": [
+        {
+          "title": "Worked example",
+          "body": "If BPM Finder reads one passage at 120 BPM and the other at 60 BPM, do not conclude from the numbers alone that the songs are incompatible. First check whether the 60 BPM reading is counting every other main beat. The relationship may be easier to understand once both readings use the same pulse."
+        }
+      ]
+    },
+    {
+      "id": "check-half-time-double-time",
+      "title": "Check half-time and double-time readings",
+      "body": "Before rejecting a transition, listen for a different interpretation of the pulse. A result can represent half time when it marks every other beat, or double time when it follows faster subdivisions. For a passage you hear as 120 BPM, a 60 BPM reading may mark alternate beats and a 240 BPM reading may mark subdivisions. Use the reading that matches the beat you intend to mix, not simply the largest or smallest number."
+    },
+    {
+      "id": "listen-to-the-transition",
+      "title": "Listen to the exact transition",
+      "body": "Play the ending or entry points you plan to use, with the selected BPM relationship in mind. Check whether the beat grid stays aligned with the kicks, snares, or other clear pulses as one song gives way to the other. A numerical relationship can look suitable while the chosen sections still feel awkward because of an unclear downbeat, a pickup, or a changing groove."
+    },
+    {
+      "id": "confirm-and-record-the-results",
+      "title": "Confirm the readings in BPM Finder",
+      "body": "Return to BPM Finder and analyze the two audio files again using the sections you confirmed by ear. Keep the confirmed BPM readings with the song key and selected time range when those details will help you prepare or explain the transition. This leaves you with a record tied to the exact passages you checked, rather than an isolated tempo guessed from a song title."
+    },
+    {
+      "id": "treat-bpm-as-an-estimate",
+      "title": "Use the result as a listening check",
+      "body": "BPM Finder provides an estimate to check against listening, not an absolute guarantee that every transition will work. Recordings can contain changing tempo, unclear pulses, pickups, or rhythmic patterns that support more than one reading. Let the selected passage, the beat grid, and your hearing decide whether the songs belong together."
+    }
+  ]
+}

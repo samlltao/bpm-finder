@@ -40,7 +40,7 @@
     {
       "id": "check-the-pulse",
       "title": "Compare with the same audio",
-      "body": "Analyze the same audio file with BPM Finder on the homepage. Compare its estimate with your hand calculation, then replay the measured passage. If the detected tempo is half or double what you calculated, tap along to the steady pulse. For a 120 BPM calculation, 60 BPM would mark every other beat and 240 BPM would mark subdivisions. Use the count that matches the beats you hear."
+      "body": "Analyze the same audio file with BPM Finder on the homepage. Compare its estimate with your hand calculation, then replay the measured passage. If the detected tempo is half or double what you calculated, tap along to the steady pulse. For a 120 BPM calculation, 60 BPM would mark every other beat and 240 BPM would mark subdivisions. Use the count that matches the beats you hear. If you are planning a transition between two tracks, see [How to Compare BPM of Two Songs](/how-to-compare-bpm-of-two-songs/)."
     }
   ]
 }
