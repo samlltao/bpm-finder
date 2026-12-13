@@ -163,6 +163,17 @@
       "navLabel": "Drum Loop BPM Guide",
       "lastModified": "2026-12-11",
       "canonical": "/how-to-find-the-bpm-of-a-drum-loop/"
+    },
+    {
+      "path": "/how-to-compare-bpm-of-two-songs/",
+      "contentKey": "how-to-compare-bpm-of-two-songs",
+      "role": "guide",
+      "title": "How to Compare BPM of Two Songs",
+      "description": "Learn how to compare BPM of two songs: choose matching sections, check half-time and double-time readings, then verify the transition by ear.",
+      "index": true,
+      "navLabel": "Compare Song BPM",
+      "lastModified": "2026-12-13",
+      "canonical": "/how-to-compare-bpm-of-two-songs/"
     }
   ],
   "nav": [
@@ -769,6 +780,10 @@
         {
           "label": "Drum Loop BPM Guide",
           "href": "/how-to-find-the-bpm-of-a-drum-loop/"
+        },
+        {
+          "label": "Compare Song BPM",
+          "href": "/how-to-compare-bpm-of-two-songs/"
         }
       ]
     },
