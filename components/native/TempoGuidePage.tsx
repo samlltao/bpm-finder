@@ -19,7 +19,7 @@ export default function TempoGuidePage({ content, config, route }: NativeRoutePr
         </p>}
       </header>
       <article className="page-content">
-        {content.sections.map(section => <section key={section.id} id={section.id} className="copy-section">
+        {content.sections.map(section => <section key={section.id} id={section.id === 'check-the-pulse' ? section.id : section.id} className="copy-section">
           <h2>{section.title}</h2>
           <p>{renderCopy(section.body)}</p>
           {section.items?.map(item => <div key={item.title}>
