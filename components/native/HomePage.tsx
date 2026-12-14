@@ -53,8 +53,8 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
       <Container>
         <section className="hero">
           <h1>{content.h1}</h1>
-          <p>{renderCopy(content.heroText ?? '')}</p>
           <TrackTool upgradesAvailable={siteConfig.publicSalesAllowed === true} t={t} />
+          <p>{renderCopy(content.heroText ?? '')}</p>
         </section>
       </Container>
       <div className="below">
