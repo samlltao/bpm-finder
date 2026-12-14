@@ -14,17 +14,17 @@
   "sections": [
     {
       "id": "choose-representative-sections",
-      "title": "选取两首歌各自稳定的片段",
+      "title": "Choose a steady section from each song",
       "body": "Start with a stable passage from each song: one where the main pulse is clear and the tempo is not changing. Choose sections that serve the transition you are planning, rather than comparing an intro, fill, breakdown, or silence in one song with a full beat pattern in the other. If you are checking a drum loop first, the guide to [finding the BPM of a drum loop](/how-to-find-the-bpm-of-a-drum-loop/) explains how to identify matching loop boundaries. For compare song tempos for mixing, pick the phrase you will actually bring in and the phrase you will play out; avoid a fill or breakdown unless that is the intended handoff."
     },
     {
       "id": "analyze-both-sections",
-      "title": "用同一段长度测量两段节拍",
+      "title": "Measure both sections over the same duration",
       "body": "Use the same BPM Finder process for both audio files. Select a time range that contains a representative passage, then read the tempo estimate for that range. Keep the approach consistent: do not use a long, steady section for one song and a short or irregular section for the other, because the readings will be harder to compare fairly. Use the same segment length and comparable musical phrases for each; a measure or phrase with a clear pulse gives a fairer comparison than mixing a full phrase with a brief pickup."
     },
     {
       "id": "compare-the-readings",
-      "title": "计算并比较 BPM",
+      "title": "Calculate and compare BPM",
       "body": "Place the two beats-per-minute results side by side and calculate their difference. Ask whether it is practical for the transition you want: a small difference may be manageable with a gradual change, while a larger difference may call for another entry point or arrangement. To match BPM of two song sections, compare the pulse you intend to mix, not just the displayed numbers.",
       "items": [
         {
@@ -35,18 +35,18 @@
     },
     {
       "id": "check-half-time-double-time",
-      "title": "用拍点判断半速或双倍速",
+      "title": "Check the pulse for half-time or double-time readings",
       "body": "Before rejecting a transition, listen for a different interpretation of the pulse. A result can represent half time when it marks every other beat, or double time when it follows faster subdivisions. For a passage you hear as 120 BPM, a 60 BPM reading may mark alternate beats and a 240 BPM reading may mark subdivisions. Use the reading that matches the beat you intend to mix, not simply the largest or smallest number."
     },
     {
       "id": "listen-to-the-transition",
-      "title": "聆听接缝处是否逐渐错拍",
+      "title": "Listen for beat drift during the transition",
       "body": "Play the ending or entry points you plan to use, with the selected BPM relationship in mind. Check whether the beat grid stays aligned with the kicks, snares, or other clear pulses as one song gives way to the other. A numerical relationship can look suitable while the chosen sections still feel awkward because of an unclear downbeat, a pickup, or a changing groove."
     },
     {
       "id": "confirm-and-record-the-results",
-      "title": "用首页分析同一片段核对",
-      "body": "After listening, 把两段音频交给首页 BPM 分析工具核对速度. Use the same confirmed time ranges for both tracks and compare the displayed estimates with the pulse you heard. Keep the BPM readings alongside the selected ranges when preparing the transition, so each number refers to the passage you actually plan to play."
+      "title": "Verify the same sections with the homepage tool",
+      "body": "After listening, use the BPM analysis tool on the homepage to check the tempo of both clips. Use the same confirmed time ranges for both tracks and compare the displayed estimates with the pulse you heard. Keep the BPM readings alongside the selected ranges when preparing the transition, so each number refers to the passage you actually plan to play."
     },
     {
       "id": "treat-bpm-as-an-estimate",
