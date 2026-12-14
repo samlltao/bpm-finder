@@ -74,7 +74,7 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
                 <GuideFigure src="/images/beat-count.png" alt="Over the same passage, Half-time marks two beats, Original-time marks four, and Double-time marks eight." />
               )}
             </article>)}
-            {section.items?.map(item => <article key={item.title}><h3>{item.title}</h3><p>{renderCopy(item.body)}</p></article>)}
+            {section.items?.map(item => <article key={item.title}><h3>{item.title}</h3><p>{renderCopy(item.body)}</p>{item.title === 'Sparse openings' && (section.items?.length ?? 0) > 0 && <div className="pulse-pattern" role="img" aria-label="Isolated opening hits followed by an even repeating pulse"><span /><span /><span /></div>}</article>)}
             {closing && <>
               {review && <p className="tool-hint">{t.homeReviewed} <time dateTime={review}>{new Intl.DateTimeFormat(config.language, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(review))}</time></p>}
               <a className="button secondary" href="#tool">{t.homeReturn}</a>

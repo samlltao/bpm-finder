@@ -43,9 +43,9 @@
       "body": "A reading that is half or double your count often means you followed every other beat or a subdivision, rather than a real speed change. Tap the steady pulse through both passages and compare the spacing between matching beats. A consistent spacing with a different count points to a beat-reading error; spacing that gradually shifts across the loop is evidence of a tempo or timing mismatch."
     },
     {
-      "id": "check-with-homepage-tool",
+      "id": "check-the-pulse",
       "title": "Cross-check the same audio with the homepage tool",
-      "body": "Use the [homepage BPM Finder](/) to analyze the same audio file and compare its estimate with your hand calculation. Replay the measured passage and choose the count that matches the main pulse: for a 120 BPM calculation, 60 BPM marks every other beat and 240 BPM marks subdivisions. This provides a second estimate, not proof that the loop is perfectly steady. If you are planning a transition between two tracks, see [How to Compare BPM of Two Songs](/how-to-compare-bpm-of-two-songs/)."
+      "body": "For a second estimate, use the [homepage BPM Finder](/) to analyze the same audio file and compare its reading with your hand calculation. The [Music Theory Online reference to simple meter](https://viva.pressbooks.pub/openmusictheory/chapter/simple-meter/) explains why subdivisions can fall between the main pulse. Replay the measured passage and choose the count that matches the main pulse; for a 120 BPM calculation, 60 BPM marks every other beat and 240 BPM marks subdivisions. This second estimate gives you an independent BPM finder reading to compare with your hand calculation, not proof that the loop is perfectly steady. If you are planning a transition between two tracks, see [How to Compare BPM of Two Songs](/how-to-compare-bpm-of-two-songs/)."
     }
   ]
 }
