@@ -2,7 +2,7 @@
   "title": "How to Compare BPM of Two Songs | BPM Finder",
   "description": "Learn how to compare BPM of two songs: choose matching sections, check half-time and double-time readings, then verify the transition by ear.",
   "h1": "How to Compare BPM of Two Songs",
-  "heroText": "Compare the same kind of musical passage in both recordings, check each BPM reading against the pulse you hear, and listen to the exact transition before you commit to a tempo relationship.",
+  "heroText": "Compare song tempos for mixing by measuring stable sections the same way, then match BPM of two song sections against the pulse and the transition you actually plan to play.",
   "reviewedAt": "2026-12-13",
   "ctas": [
     {
@@ -14,39 +14,39 @@
   "sections": [
     {
       "id": "choose-representative-sections",
-      "title": "Choose representative sections",
-      "body": "Start with a stable passage from each song: one where the main pulse is clear and the tempo is not changing. Choose sections that serve the transition you are planning, rather than comparing an intro, fill, breakdown, or silence in one song with a full beat pattern in the other. If you are checking a drum loop first, the guide to [finding the BPM of a drum loop](/how-to-find-the-bpm-of-a-drum-loop/) explains how to identify matching loop boundaries."
+      "title": "选取两首歌各自稳定的片段",
+      "body": "Start with a stable passage from each song: one where the main pulse is clear and the tempo is not changing. Choose sections that serve the transition you are planning, rather than comparing an intro, fill, breakdown, or silence in one song with a full beat pattern in the other. If you are checking a drum loop first, the guide to [finding the BPM of a drum loop](/how-to-find-the-bpm-of-a-drum-loop/) explains how to identify matching loop boundaries. For compare song tempos for mixing, pick the phrase you will actually bring in and the phrase you will play out; avoid a fill or breakdown unless that is the intended handoff."
     },
     {
       "id": "analyze-both-sections",
-      "title": "Analyze both sections the same way",
-      "body": "Use the same BPM Finder process for both audio files. Select a time range that contains a representative passage, then read the tempo estimate for that range. Keep the approach consistent: do not use a long, steady section for one song and a short or irregular section for the other, because the readings will be harder to compare fairly."
+      "title": "用同一段长度测量两段节拍",
+      "body": "Use the same BPM Finder process for both audio files. Select a time range that contains a representative passage, then read the tempo estimate for that range. Keep the approach consistent: do not use a long, steady section for one song and a short or irregular section for the other, because the readings will be harder to compare fairly. Use the same segment length and comparable musical phrases for each; a measure or phrase with a clear pulse gives a fairer comparison than mixing a full phrase with a brief pickup."
     },
     {
       "id": "compare-the-readings",
-      "title": "Compare the BPM readings",
-      "body": "Place the two beats-per-minute results side by side and ask whether their difference is practical for the transition you want. A small difference may be manageable with a gradual change, while a larger difference may require a different arrangement or transition point. The useful question is not only whether the numbers match, but whether the two passages can move into each other without making the beat feel forced.",
+      "title": "计算并比较 BPM",
+      "body": "Place the two beats-per-minute results side by side and calculate their difference. Ask whether it is practical for the transition you want: a small difference may be manageable with a gradual change, while a larger difference may call for another entry point or arrangement. To match BPM of two song sections, compare the pulse you intend to mix, not just the displayed numbers.",
       "items": [
         {
-          "title": "Worked example",
-          "body": "If BPM Finder reads one passage at 120 BPM and the other at 60 BPM, do not conclude from the numbers alone that the songs are incompatible. First check whether the 60 BPM reading is counting every other main beat. The relationship may be easier to understand once both readings use the same pulse."
+          "title": "Mixing transition judgment",
+          "body": "Suppose the outgoing section reads 120 BPM and the incoming section reads 60 BPM. Before ruling out the mix, tap both passages: if the incoming kick lands on every other outgoing beat, treat the readings as a possible half-time relationship and test that pulse. If the incoming accents instead fall between the outgoing beats, try counting its subdivisions. During a gradual blend, listen for kicks and snares drifting apart; if the gap grows over several bars, the tempos are not locked at the chosen setting. A promising numeric ratio is not enough—the intended entry and exit must stay aligned."
         }
       ]
     },
     {
       "id": "check-half-time-double-time",
-      "title": "Check half-time and double-time readings",
+      "title": "用拍点判断半速或双倍速",
       "body": "Before rejecting a transition, listen for a different interpretation of the pulse. A result can represent half time when it marks every other beat, or double time when it follows faster subdivisions. For a passage you hear as 120 BPM, a 60 BPM reading may mark alternate beats and a 240 BPM reading may mark subdivisions. Use the reading that matches the beat you intend to mix, not simply the largest or smallest number."
     },
     {
       "id": "listen-to-the-transition",
-      "title": "Listen to the exact transition",
+      "title": "聆听接缝处是否逐渐错拍",
       "body": "Play the ending or entry points you plan to use, with the selected BPM relationship in mind. Check whether the beat grid stays aligned with the kicks, snares, or other clear pulses as one song gives way to the other. A numerical relationship can look suitable while the chosen sections still feel awkward because of an unclear downbeat, a pickup, or a changing groove."
     },
     {
       "id": "confirm-and-record-the-results",
-      "title": "Confirm the readings in BPM Finder",
-      "body": "Return to BPM Finder and analyze the two audio files again using the sections you confirmed by ear. Keep the confirmed BPM readings with the song key and selected time range when those details will help you prepare or explain the transition. This leaves you with a record tied to the exact passages you checked, rather than an isolated tempo guessed from a song title."
+      "title": "用首页分析同一片段核对",
+      "body": "After listening, 把两段音频交给首页 BPM 分析工具核对速度. Use the same confirmed time ranges for both tracks and compare the displayed estimates with the pulse you heard. Keep the BPM readings alongside the selected ranges when preparing the transition, so each number refers to the passage you actually plan to play."
     },
     {
       "id": "treat-bpm-as-an-estimate",
