@@ -57,10 +57,10 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
           <p>{renderCopy(content.heroText ?? '')}</p>
         </section>
       </Container>
-      <div className="below">
+      <>
         {content.sections.map((section, index) => {
           const closing = index === content.sections.length - 1 && section.id === 'close';
-          return <div key={section.id}>
+          return <div key={section.id} className={section.id === 'how-it-works' ? undefined : 'below'}>
           {closing && faq}
           <Section id={section.id} title={section.title} className="copy-section" aside={section.id === 'how-it-works' ? (
             <GuideFigure src="/images/beat-count.png" alt="Over the same passage, Half-time marks two beats, Original-time marks four, and Double-time marks eight." />
@@ -78,9 +78,8 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
             </>}
           </Section></div>;
         })}
-        {content.sections.at(-1)?.id !== 'close' && faq}
-
-      </div>
+        {content.sections.at(-1)?.id !== 'close' && <div className="below">{faq}</div>}
+      </>
     </main>
     <SiteFooter config={config} />
   </>;
