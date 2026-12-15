@@ -19,7 +19,7 @@
     {
       "id": "how-it-works",
       "title": "How to Count",
-      "body": "A BPM finder estimates the pace of a selected passage in beats per minute (BPM), the number of steady pulses in sixty seconds. Follow the beat you would tap your foot to, not every note or drum hit. For a repeating drum pattern, see [how to find the BPM of a drum loop](/how-to-find-the-bpm-of-a-drum-loop/). [Open Music Theory’s guide to simple meter](https://viva.pressbooks.pub/openmusictheory/chapter/simple-meter/) explains how several notes can fit into one beat.",
+      "body": "A BPM finder estimates the pace of a selected passage in beats per minute (BPM), the number of steady pulses in sixty seconds. Follow the beat you would tap your foot to, not every note or drum hit. For a repeating drum pattern, see [how to find the BPM of a drum loop](/how-to-find-the-bpm-of-a-drum-loop/). [Open Music Theory’s guide to simple meter](https://viva.pressbooks.pub/openmusictheory/chapter/simple-meter/) explains how several notes can fit into one beat. Upload an audio file here when you want a BPM analyzer to measure a passage and estimate its key together. Manual tapping is useful for a quick tempo check when you cannot upload a file or want to compare a pulse you hear by ear; an audio BPM checker is better when you need the key and a reading tied to a specific section.",
       "steps": [
         {
           "title": "Start where you’ll mix",
@@ -49,7 +49,7 @@
     {
       "id": "close",
       "title": "Ready to Check a Track?",
-      "body": "Start with the passage you plan to mix."
+      "body": "Start with the passage you plan to mix. Choose a steady 10–20 second section with a clear, repeating pulse; avoid a count-in, silence, or a fill. Upload the audio file on this home page, set the segment’s start time, and analyze it to see the BPM and key for that selected segment."
     }
   ],
   "faq": [
