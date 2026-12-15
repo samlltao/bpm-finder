@@ -1,7 +1,7 @@
 import siteConfig from '../../lib/site-config.json';
 import type { NativeRouteProps } from './registry';
 import { SiteHeader, SiteFooter } from '../site/SiteChrome';
-import { Container } from '../Layout';
+import { Container, Section } from '../Layout';
 import { TrackTool } from './TrackTool';
 import { renderCopy } from '../../lib/copy-render';
 import { uiStringsFor } from '../../lib/ui-strings';
@@ -62,25 +62,21 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
           const closing = index === content.sections.length - 1 && section.id === 'close';
           return <div key={section.id}>
           {closing && faq}
-          <section className="copy-section" id={section.id}>
-          <Container>
-            <h2>{section.title}</h2>
+          <Section id={section.id} title={section.title} className="copy-section" aside={section.id === 'how-it-works' ? (
+            <GuideFigure src="/images/beat-count.png" alt="Over the same passage, Half-time marks two beats, Original-time marks four, and Double-time marks eight." />
+          ) : undefined}>
             <p>{renderCopy(section.body)}</p>
             {section.id === 'limits' && <GuideFigure src="/images/tempo-drift.png" alt="Across the planned overlap, beat marks are closer together in the second passage than in the first, indicating a faster tempo." />}
             {section.steps?.map((step, stepIndex) => <article key={step.title}>
               <h3>{step.title}</h3><p>{renderCopy(step.body)}</p>
               {section.id === 'how-it-works' && stepIndex === 0 && <CountingMedia />}
-              {section.id === 'how-it-works' && stepIndex === 1 && (
-                <GuideFigure src="/images/beat-count.png" alt="Over the same passage, Half-time marks two beats, Original-time marks four, and Double-time marks eight." />
-              )}
             </article>)}
             {section.items?.map(item => <article key={item.title}><h3>{item.title}</h3><p>{renderCopy(item.body)}</p>{item.title === 'Sparse openings' && (section.items?.length ?? 0) > 0 && <div className="pulse-pattern" role="img" aria-label="Isolated opening hits followed by an even repeating pulse"><span /><span /><span /></div>}</article>)}
             {closing && <>
               {review && <p className="tool-hint">{t.homeReviewed} <time dateTime={review}>{new Intl.DateTimeFormat(config.language, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(review))}</time></p>}
               <a className="button secondary" href="#tool">{t.homeReturn}</a>
             </>}
-          </Container>
-          </section></div>;
+          </Section></div>;
         })}
         {content.sections.at(-1)?.id !== 'close' && faq}
 
