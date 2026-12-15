@@ -19,7 +19,7 @@
     {
       "id": "how-it-works",
       "title": "How to Count",
-      "body": "A BPM finder estimates the pace of a selected passage in beats per minute (BPM), the number of steady pulses in sixty seconds. Follow the beat you would tap your foot to, not every note or drum hit. For a repeating drum pattern, see [how to find the BPM of a drum loop](/how-to-find-the-bpm-of-a-drum-loop/). [Open Music Theory’s guide to simple meter](https://viva.pressbooks.pub/openmusictheory/chapter/simple-meter/) explains how several notes can fit into one beat. Upload an audio file here when you want a BPM analyzer to measure a passage and estimate its key together. Manual tapping is useful for a quick tempo check when you cannot upload a file or want to compare a pulse you hear by ear; an audio BPM checker is better when you need the key and a reading tied to a specific section.",
+      "body": "A BPM finder estimates the pace of a selected passage in beats per minute (BPM), the number of steady pulses in sixty seconds. Follow the beat you would tap your foot to, not every note or drum hit. For a repeating drum pattern, see [how to find the BPM of a drum loop](/how-to-find-the-bpm-of-a-drum-loop/).",
       "steps": [
         {
           "title": "Start where you’ll mix",
@@ -28,6 +28,16 @@
         {
           "title": "Count against the accents",
           "body": "Choose Play passage to hear the section that produced the estimate. Try Original-time first. At 140 BPM, Half-time shows 70 and Double-time shows 280. Those settings change the count, not the playback speed or the key. If the hi-hat moves twice as fast as the beat you want to mix on, try the slower count and listen for the accents that repeat. Choose Confirm and copy reading once the count fits."
+        }
+      ],
+      "items": [
+        {
+          "title": "Understand the pulse",
+          "body": "[Open Music Theory’s guide to simple meter](https://viva.pressbooks.pub/openmusictheory/chapter/simple-meter/) explains how several notes can fit into one beat."
+        },
+        {
+          "title": "Choose the right check",
+          "body": "Upload an audio file here when you want a BPM analyzer to measure a passage and estimate its key together. Manual tapping is useful for a quick tempo check when you cannot upload a file or want to compare a pulse you hear by ear; an audio BPM checker is better when you need the key and a reading tied to a specific section."
         }
       ]
     },
