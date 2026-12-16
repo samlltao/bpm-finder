@@ -20,7 +20,7 @@
     {
       "id": "choose-representative-sections",
       "title": "Check tempo readings for incoming and outgoing transition sections",
-      "body": "Use the same BPM Finder process for both audio clips: choose representative passages of comparable length and read each tempo estimate. Put the outgoing and incoming readings side by side and consider their difference for the transition. A small gap may be manageable with a gradual change; a larger gap may call for another entry point. Check half-time or double-time interpretations against the pulse you intend to mix. For example, if the outgoing section reads 120 BPM and the incoming reads 60 BPM, tap both: the incoming kick may land on every other outgoing beat. During a blend, listen for kicks and snares drifting apart over several bars; a promising numerical ratio alone does not confirm alignment."
+      "body": "Use the same BPM Finder process for both audio clips: choose representative passages of comparable length and read each tempo estimate. Put the outgoing and incoming readings side by side and consider their difference for the transition.\n\nA small gap may be manageable with a gradual change; a larger gap may call for another entry point. Check half-time or double-time interpretations against the pulse you intend to mix by tapping both passages and checking whether one pulse lands on every other beat of the other.\n\nDuring a blend, listen for kicks and snares drifting apart over several bars; a promising numerical ratio alone does not confirm alignment."
     },
     {
       "id": "analyze-both-sections",
@@ -41,7 +41,7 @@
     {
       "id": "treat-bpm-as-an-estimate",
       "title": "Check the pulse for half-time or double-time readings",
-      "body": "Before rejecting a transition, listen for a different interpretation of the pulse. A result can represent half time when it marks every other beat, or double time when it follows faster subdivisions. For a passage you hear as 120 BPM, a 60 BPM reading may mark alternate beats and a 240 BPM reading may mark subdivisions. Use the reading that matches the beat you intend to mix, not simply the largest or smallest number."
+      "body": "Before rejecting a transition, listen for a different interpretation of the pulse. A result can represent half time when it marks every other beat, or double time when it follows faster subdivisions. In the example above, a 240 BPM reading would instead follow subdivisions of the outgoing beat. Use the reading that matches the beat you intend to mix, not simply the largest or smallest number."
     },
     {
       "id": "listen-to-the-transition",
