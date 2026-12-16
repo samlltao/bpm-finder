@@ -62,10 +62,9 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
           const closing = index === content.sections.length - 1 && section.id === 'close';
           return <div key={section.id} className={section.id === 'how-it-works' ? undefined : 'below'}>
           {closing && faq}
-          <Section id={section.id} title={section.title} className="copy-section" aside={section.id === 'how-it-works' ? (
-            <GuideFigure src="/images/beat-count.png" alt="Over the same passage, Half-time marks two beats, Original-time marks four, and Double-time marks eight." />
-          ) : undefined}>
+          <Section id={section.id} title={section.title} className="copy-section">
             <p>{renderCopy(section.body)}</p>
+            {section.id === 'how-it-works' && <GuideFigure src="/images/beat-count.png" alt="Over the same passage, Half-time marks two beats, Original-time marks four, and Double-time marks eight." />}
             {section.id === 'limits' && <GuideFigure src="/images/tempo-drift.png" alt="Across the planned overlap, beat marks are closer together in the second passage than in the first, indicating a faster tempo." />}
             {section.steps?.map((step, stepIndex) => <article key={step.title}>
               <h3>{step.title}</h3><p>{renderCopy(step.body)}</p>

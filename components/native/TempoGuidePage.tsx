@@ -42,10 +42,10 @@ export default function TempoGuidePage({ content, config, route }: NativeRoutePr
             {anchorAlias && <span id={anchorAlias} aria-hidden="true" />}
             <Section id={section.id} title={section.title} className="copy-section">
               {bodyParagraphs.map((paragraph, index) => <p key={`${section.id}-body-${index}`}>{renderCopy(paragraph)}</p>)}
-              {section.items?.map(item => <article key={item.title}>
-                <h3>{item.title}</h3>
-                {String(item.body ?? '').split(/\n\n+/).filter(Boolean).map((paragraph, index) => <p key={`${item.title}-body-${index}`}>{renderCopy(paragraph)}</p>)}
-              </article>)}
+              {section.items?.flatMap(item => [
+                <h3 key={item.title}>{item.title}</h3>,
+                ...String(item.body ?? '').split(/\n\n+/).filter(Boolean).map((paragraph, index) => <p key={`${item.title}-body-${index}`}>{renderCopy(paragraph)}</p>),
+              ])}
             </Section>
           </Fragment>;
         })}
