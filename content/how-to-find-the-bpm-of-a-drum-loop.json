@@ -49,7 +49,7 @@
       "items": [
         {
           "title": "Match the main pulse",
-          "body": "Replay the measured passage and choose the count that matches the main pulse; for a 120 BPM calculation, 60 BPM marks every other beat and 240 BPM marks subdivisions. This second estimate gives you an independent BPM finder reading to compare with your hand calculation, not proof that the loop is perfectly steady."
+          "body": "Use the same complete-loop boundaries to check the tool reading: four complete four-beat loops contain 16 main beats and take 8.0 seconds, so 16 × 60 ÷ 8.0 = 120 BPM. Compare the tool’s estimate with 120 BPM using that full-loop beat count and duration. If the reading is about 60 BPM (half) or 240 BPM (double), first recheck the complete-loop boundaries, the number of main beats counted, and whether a half-time or double-time interpretation caused the difference."
         },
         {
           "title": "Plan a transition",
