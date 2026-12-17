@@ -2,7 +2,7 @@
   "title": "BPM Finder | Free Tempo and Key Check for Audio Files",
   "description": "Use BPM Finder free to estimate tempo and key from an audio file, listen to the passage you plan to mix, and copy your reading with its time range.",
   "h1": "BPM Finder for Your Audio",
-  "heroText": "Check the BPM and key estimate for a passage in your recording, then listen and copy the confirmed reading with its time range. Free, private, and no account needed.",
+  "heroText": "Use this free BPM finder online to estimate tempo and key from an audio passage. Listen back, confirm the beat you count, and copy the reading with its time range. Your audio stays on your device, and no account is needed.",
   "ctas": [
     {
       "label": "Check my track",
@@ -17,34 +17,46 @@
   ],
   "sections": [
     {
+      "id": "upload-and-check",
+      "title": "Upload and check BPM",
+      "body": "[Choose an audio file](#tool) in the BPM detector above. Set **Start (seconds)** to the beginning of the passage you care about, then select **Analyze track**. The BPM analyzer estimates tempo and key for up to 30 seconds from that point. Play the passage, count along, then select **Confirm and copy reading** to keep the tempo, key and time range together."
+    },
+    {
+      "id": "worked-passage",
+      "title": "Example: check one real passage",
+      "body": "Select **Load example track (5 MB)** in the [BPM checker](#tool) to load “Monkeys Spinning Monkeys” by Kevin MacLeod. Leave **Start (seconds)** at 0 and select **Analyze track**. On the 0:00–0:30 passage, the tool estimated **144 BPM** and **C major** at original time. Play that same passage and tap along before confirming the reading. The result describes this passage, not necessarily the whole recording. [Recording and creator](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400011) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)."
+    },
+    {
       "id": "how-it-works",
-      "title": "How to Count",
-      "body": "A BPM finder estimates the pace of a selected passage in beats per minute (BPM), the number of steady pulses in sixty seconds. Follow the beat you would tap your foot to, not every note or drum hit. For a repeating drum pattern, see [how to find the BPM of a drum loop](/how-to-find-the-bpm-of-a-drum-loop/).",
+      "title": "What the BPM reading means",
+      "body": "A BPM finder estimates the pace of a selected passage in beats per minute (BPM), the number of steady pulses in sixty seconds. Follow the beat you would tap your foot to, not every note or drum hit. For a repeating drum pattern, see [how to find the BPM of a drum loop](/how-to-find-the-bpm-of-a-drum-loop/)."
+    },
+    {
+      "id": "half-time",
+      "title": "Half-time and double-time",
+      "body": "The same passage can support more than one count. Use the Tempo reading setting to compare Half-time, Original and Double-time against the accents you actually hear.",
       "steps": [
-        {
-          "title": "Start where you’ll mix",
-          "body": "Choose the edit and passage you plan to play. Leave Start (seconds) at zero to check the opening, or enter the position of your cue and choose Analyze track. For a cue at 1:15, enter 75. Check the time range beside the result."
-        },
         {
           "title": "Count against the accents",
           "body": "Choose Play passage to hear the section that produced the estimate. Try Original-time first. At 140 BPM, Half-time shows 70 and Double-time shows 280. Those settings change the count, not the playback speed or the key. If the hi-hat moves twice as fast as the beat you want to mix on, try the slower count and listen for the accents that repeat. Choose Confirm and copy reading once the count fits."
         }
-      ],
-      "items": [
+      ]
+    },
+    {
+      "id": "different-section",
+      "title": "Check a different section",
+      "body": "A tempo estimate describes the selected passage, not a beat grid for the whole song. A live drummer can speed up slightly between a verse and a chorus; an edit can change tempo at a cut. To check for drift, analyze a passage at the beginning of the planned overlap, then change the start time and analyze a passage closer to its end. If the two counts differ, listen to each passage before deciding whether one tempo will work for the transition. Use the tempo finder on each passage you plan to mix.",
+      "steps": [
         {
-          "title": "Understand the pulse",
-          "body": "[Open Music Theory’s guide to simple meter](https://viva.pressbooks.pub/openmusictheory/chapter/simple-meter/) explains how several notes can fit into one beat."
-        },
-        {
-          "title": "Choose the right check",
-          "body": "Upload an audio file here when you want a BPM analyzer to measure a passage and estimate its key together. Manual tapping is useful for a quick tempo check when you cannot upload a file or want to compare a pulse you hear by ear; an audio BPM checker is better when you need the key and a reading tied to a specific section."
+          "title": "Start where you’ll mix",
+          "body": "Choose the edit and passage you plan to play. Leave Start (seconds) at zero to check the opening, or enter the position of your cue and choose Analyze track. For a cue at 1:15, enter 75. Check the time range beside the result."
         }
       ]
     },
     {
       "id": "limits",
-      "title": "When the Beat Drifts",
-      "body": "A tempo estimate describes the selected passage, not a beat grid for the whole song. A live drummer can speed up slightly between a verse and a chorus; an edit can change tempo at a cut. To check for drift, analyze a passage at the beginning of the planned overlap, then change the start time and analyze a passage closer to its end. If the two counts differ, listen to each passage before deciding whether one tempo will work for the transition.",
+      "title": "When the reading is uncertain",
+      "body": "A tempo detector has less to work with when the pulse is sparse or changes within the passage.",
       "items": [
         {
           "title": "Sparse openings",
@@ -59,7 +71,7 @@
     {
       "id": "close",
       "title": "Ready to Check a Track?",
-      "body": "Start with the passage you plan to mix. Choose a steady 10–20 second section with a clear, repeating pulse; avoid a count-in, silence, or a fill. Upload the audio file on this home page, set the segment’s start time, and analyze it to see the BPM and key for that selected segment."
+      "body": "Start with the passage you plan to mix. Choose a start time with a clear, repeating pulse and avoid a count-in, silence, or a fill."
     }
   ],
   "faq": [

@@ -7,6 +7,7 @@ import type { NativeRouteProps } from './registry';
 export default function TempoGuidePage({ content, config, route }: NativeRouteProps) {
   const isDrumLoopGuide = route.path === "/how-to-find-the-bpm-of-a-drum-loop/";
   const isCompareGuide = route.path === "/how-to-compare-bpm-of-two-songs/";
+  const ArticleFrame = isCompareGuide ? Fragment : Container;
   return <>
     <SiteHeader config={config} currentPath={route.path} />
     <main id="main"><Container>
@@ -20,7 +21,9 @@ export default function TempoGuidePage({ content, config, route }: NativeRoutePr
           }).format(new Date(content.reviewedAt))}</time>
         </p>}
       </header>
-      <article className="page-content">
+    </Container>
+    <ArticleFrame>
+      <article className={isCompareGuide ? undefined : "page-content"}>
         {content.sections.map(section => {
           if (!isCompareGuide) return <section key={section.id} id={section.id} className="copy-section">
             <h2 id={`${section.id}-title`}>{section.title}</h2>
@@ -58,7 +61,7 @@ export default function TempoGuidePage({ content, config, route }: NativeRoutePr
           </ul>
         </nav>}
       </article>
-    </Container></main>
+    </ArticleFrame></main>
     <SiteFooter config={config} />
   </>;
 }

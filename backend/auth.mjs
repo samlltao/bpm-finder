@@ -65,14 +65,15 @@ async function start(request, env, url) {
   return redirect(google.href, 302, cookie(nonceName, nonce, stateSeconds));
 }
 async function googleSubject(code, verifier, origin, env) {
+  // Never forward OAuth credentials to a redirect; the ok checks reject 3xx.
   const token = await fetch('https://oauth2.googleapis.com/token', {
-    method: 'POST', redirect: 'error', signal: AbortSignal.timeout(8000),
+    method: 'POST', redirect: 'manual', signal: AbortSignal.timeout(8000),
     body: new URLSearchParams({ code, client_id: env.GOOGLE_CLIENT_ID, client_secret: env.GOOGLE_CLIENT_SECRET, redirect_uri: origin + callbackPath, grant_type: 'authorization_code', code_verifier: verifier }),
   });
   if (!token.ok) return null;
   const { access_token: accessToken } = await token.json();
   if (typeof accessToken !== 'string' || !accessToken) return null;
-  const profile = await fetch('https://openidconnect.googleapis.com/v1/userinfo', { headers: { Authorization: `Bearer ${accessToken}` }, redirect: 'error', signal: AbortSignal.timeout(8000) });
+  const profile = await fetch('https://openidconnect.googleapis.com/v1/userinfo', { headers: { Authorization: `Bearer ${accessToken}` }, redirect: 'manual', signal: AbortSignal.timeout(8000) });
   if (!profile.ok) return null;
   const { sub } = await profile.json();
   return typeof sub === 'string' && sub.length > 0 && sub.length <= 255 ? sub : null;
