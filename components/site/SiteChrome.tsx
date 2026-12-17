@@ -22,7 +22,10 @@ export function SiteHeader({ config, currentPath }: ChromeProps & { currentPath?
           {config.brandName}
         </Link>
         <nav className="header-nav" aria-label={t.mainNavigation}>
-          {config.nav.map(({ href, label }) => (
+          {config.nav.filter(({ href, label }, index, links) =>
+            !(normalized(href) === '/' && label.trim() === config.brandName.trim()) &&
+            links.findIndex(item => normalized(item.href) === normalized(href) && item.label.trim() === label.trim()) === index
+          ).map(({ href, label }) => (
             <Link prefetch={false} key={href} href={href} aria-current={active === normalized(href) ? 'page' : undefined}>{label}</Link>
           ))}
         </nav>
