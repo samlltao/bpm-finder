@@ -19,12 +19,12 @@
     {
       "id": "upload-and-check",
       "title": "Upload and check BPM",
-      "body": "[Choose an audio file](#tool) in the BPM detector above. Set **Start (seconds)** to the beginning of the passage you care about, then select **Analyze track**. The BPM analyzer estimates tempo and key for up to 30 seconds from that point. Play the passage, count along, then select **Confirm and copy reading** to keep the tempo, key and time range together."
+      "body": "[Choose an audio file](#tool) in the BPM detector above. Set **Start (seconds)** to the beginning of the passage you care about (0 for the opening, 75 for a cue at 1:15), then select **Analyze track**. The BPM analyzer estimates tempo and key for up to 30 seconds from that point. Play the passage, count along, then select **Confirm and copy reading** to keep the tempo, key and time range together."
     },
     {
       "id": "worked-passage",
       "title": "Example: check one real passage",
-      "body": "Select **Load example track (5 MB)** in the [BPM checker](#tool) to load “Monkeys Spinning Monkeys” by Kevin MacLeod. Leave **Start (seconds)** at 0 and select **Analyze track**. On the 0:00–0:30 passage, the tool estimated **144 BPM** and **C major** at original time. Play that same passage and tap along before confirming the reading. The result describes this passage, not necessarily the whole recording. [Recording and creator](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400011) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)."
+      "body": "Select **Load example track (5 MB)** in the [BPM checker](#tool) to load “Monkeys Spinning Monkeys” by Kevin MacLeod. On the 0:00–0:30 passage, the tool estimated **144 BPM** and **C major** at original time. Play that same passage and tap along before confirming the reading. The result describes this passage, not necessarily the whole recording. [Recording and creator](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400011) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)."
     },
     {
       "id": "how-it-works",
@@ -49,7 +49,7 @@
       "steps": [
         {
           "title": "Start where you’ll mix",
-          "body": "Choose the edit and passage you plan to play. Leave Start (seconds) at zero to check the opening, or enter the position of your cue and choose Analyze track. For a cue at 1:15, enter 75. Check the time range beside the result."
+          "body": "Choose the edit and passage you plan to play. Check the time range beside the result."
         }
       ]
     },
