@@ -2,7 +2,7 @@
   "title": "How to Compare BPM of Two Songs | BPM Finder",
   "description": "Learn how to compare BPM of two songs: choose matching sections, check half-time and double-time readings, then verify the transition by ear.",
   "h1": "How to Compare BPM of Two Songs",
-  "heroText": "Learn how to compare BPM of two songs by checking the same audio segment in each track. BPM Finder analyzes audio clips to estimate tempo; verify each reading against the beat you hear and the transition you plan to play. You can compare the tempo of two songs without an account, then confirm the result with the homepage tool.",
+  "heroText": "To compare the BPM of two songs for a mix, start with the passages you intend to blend rather than a single tempo for each whole recording.",
   "reviewedAt": "2026-12-13",
   "ctas": [
     {
@@ -14,39 +14,33 @@
   "sections": [
     {
       "id": "read-and-verify-comparison-method",
-      "title": "Read the page and verify the existing comparison method and examples",
-      "body": "Compare song tempos for mixing by measuring stable sections the same way, then match BPM readings against the pulse and the transition you actually plan to play. Start with a stable passage where the main pulse is clear and the tempo is not changing. Compare the phrase you will bring in with the phrase you will play out, rather than a fill, silence, or breakdown unless that is the intended handoff. For a drum loop, see the guide to [finding the BPM of a drum loop](/how-to-find-the-bpm-of-a-drum-loop/). The example below shows why a numerical match still needs an audible check."
+      "title": "Choose the outgoing and incoming sections",
+      "body": "Mark the cue where you plan to leave the first song and the cue where you plan to bring in the second. Choose a steady passage around each cue with a clear pulse. Avoid fills, silence and breakdowns unless they are part of the intended transition. For a repeating drum pattern, see [finding the BPM of a drum loop](/how-to-find-the-bpm-of-a-drum-loop/)."
     },
     {
       "id": "choose-representative-sections",
-      "title": "Check tempo readings for incoming and outgoing transition sections",
-      "body": "Use the same BPM Finder process for both audio clips: choose representative passages of comparable length and read each tempo estimate. Put the outgoing and incoming readings side by side and consider their difference for the transition.\n\nA small gap may be manageable with a gradual change; a larger gap may call for another entry point. Check half-time or double-time interpretations against the pulse you intend to mix by tapping both passages and checking whether one pulse lands on every other beat of the other.\n\nDuring a blend, listen for kicks and snares drifting apart over several bars; a promising numerical ratio alone does not confirm alignment."
-    },
-    {
-      "id": "analyze-both-sections",
-      "title": "Use the same audio segment with the homepage tool to verify",
-      "body": "BPM Finder analyzes audio clips and estimates their tempo. After choosing the incoming and outgoing sections, run the same audio segments through the [BPM Finder homepage tool](/) and compare its readings with the beat you hear. Use identical time ranges when checking each clip. Keep the BPM readings alongside the selected ranges, then listen to the intended entry and exit for beat drift, unclear downbeats, pickups, or changing groove. BPM is an estimate, not a guarantee that a transition will work."
+      "title": "Measure both clips the same way",
+      "body": "Use passages of comparable length and the same counting method. If you count by ear, count the beats over a timed interval and multiply by 60 divided by the interval in seconds. For example, 32 beats in 16 seconds gives 120 BPM. Apply the same method to the incoming passage."
     },
     {
       "id": "confirm-and-record-the-results",
-      "title": "Calculate and compare BPM",
-      "body": "Place the two beats-per-minute results side by side and calculate their difference. Ask whether it is practical for the transition you want: a small difference may be manageable with a gradual change, while a larger difference may call for another entry point or arrangement. To match BPM of two song sections, compare the pulse you intend to mix, not just the displayed numbers.",
-      "items": [
-        {
-          "title": "Mixing transition judgment",
-          "body": "Suppose the outgoing section reads 120 BPM and the incoming section reads 60 BPM. Before ruling out the mix, tap both passages: if the incoming kick lands on every other outgoing beat, treat the readings as a possible half-time relationship and test that pulse. If the incoming accents instead fall between the outgoing beats, try counting its subdivisions. If the gap grows over several bars, the tempos are not locked at the chosen setting. A promising numeric ratio is not enough—the intended entry and exit must stay aligned."
-        }
-      ]
+      "title": "Compare the two readings",
+      "body": "To compare song tempos for mixing, write down both readings and their cue times. An outgoing tempo of 120 BPM and an incoming tempo of 124 BPM differ by 4 BPM. The incoming section would need to slow by about 3.2% to match the outgoing pace. Decide whether that change sounds suitable before committing to the blend."
     },
     {
       "id": "treat-bpm-as-an-estimate",
-      "title": "Check the pulse for half-time or double-time readings",
-      "body": "Before rejecting a transition, listen for a different interpretation of the pulse. A result can represent half time when it marks every other beat, or double time when it follows faster subdivisions. In the example above, a 240 BPM reading would instead follow subdivisions of the outgoing beat. Use the reading that matches the beat you intend to mix, not simply the largest or smallest number."
+      "title": "Verify half-time and double-time readings",
+      "body": "A 60 BPM reading against 120 BPM may describe the same underlying pulse at half time. Tap both passages and check whether the slower count falls on every other beat of the faster one. A reading of 240 BPM may instead count twice per beat at 120 BPM. Choose the interpretation that matches the rhythm you intend to mix, rather than treating a two-to-one ratio as proof of different tempos."
     },
     {
       "id": "listen-to-the-transition",
-      "title": "Listen for beat drift during the transition",
-      "body": "Play the ending or entry points you plan to use, with the selected BPM relationship in mind. Check whether the beat grid stays aligned with the kicks, snares, or other clear pulses as one song gives way to the other. A numerical relationship can look suitable while the chosen sections still feel awkward because of an unclear downbeat, a pickup, or a changing groove."
+      "title": "Listen to the transition and check for beat drift",
+      "body": "Align the first downbeats and listen as the two passages overlap at the intended mixing tempo. If the kicks or snares gradually move apart over several bars, the beats are not locked. A constant offset may instead mean the cue needs adjusting. Listen for pickups, changing grooves and awkward phrase boundaries before settling on the transition."
+    },
+    {
+      "id": "analyze-both-sections",
+      "title": "Verify the selected time ranges with BPM Finder",
+      "body": "Open the [BPM Finder homepage tool](/) and select the outgoing audio file. Set **Start (seconds)** to your chosen cue and select **Analyze track**. The tool estimates tempo for up to 30 seconds from that point. Keep the reading and its displayed time range, then replace the file with the incoming track and repeat using its own cue time. Compare the two readings yourself alongside your listening notes. If the tempo changes within a song, check another relevant range before choosing your mix point."
     }
   ]
 }
