@@ -83,7 +83,7 @@ export function PageIndex({ indexedPage }: { indexedPage: string }) {
       <span ref={mark} hidden />
       {index ? createPortal(
         <div className="ss-index">
-          <div className="ss-container">
+          <div className="ss-section-grid ss-container">
             <nav ref={nav} className="ss-index-nav" aria-label={INDEX_LABEL}>
               <p className="ss-index-label">{INDEX_LABEL}</p>
               <ol className="ss-index-list">
