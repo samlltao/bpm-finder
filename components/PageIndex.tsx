@@ -53,6 +53,14 @@ export function PageIndex({ indexedPage }: { indexedPage: string }) {
       const grid = box.parentElement;
       if (track && grid) {
         const style = getComputedStyle(track);
+        const trackRect = track.getBoundingClientRect();
+        // The portal is viewport-fixed; give it the exact same content box as the reading grid before
+        // matching its tracks, otherwise its container's own max-width can shift the index rail.
+        grid.style.width = `${trackRect.width}px`;
+        grid.style.maxWidth = "none";
+        grid.style.marginInline = "0";
+        grid.style.position = "relative";
+        grid.style.left = `${trackRect.left}px`;
         if (/px\s+\S+px/.test(style.gridTemplateColumns)) {
           grid.style.gridTemplateColumns = style.gridTemplateColumns;
           grid.style.columnGap = style.columnGap;
