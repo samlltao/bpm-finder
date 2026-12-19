@@ -15,7 +15,7 @@ import { createPortal } from "react-dom";
 const INDEX_LABEL = "On this page";
 
 type Entry = { id: string; title: string };
-type Index = { entries: Entry[]; sections: HTMLElement[] };
+type Index = { entries: Entry[]; sections: HTMLElement[]; host: HTMLElement; terms: boolean };
 
 /** Mounted inside a reading Section; renders nothing on the server and nothing unless it is its page's first. */
 export function PageIndex({ indexedPage }: { indexedPage: string }) {
@@ -32,7 +32,8 @@ export function PageIndex({ indexedPage }: { indexedPage: string }) {
     if (siblings.find((el) => el.matches(".ss-section[data-reading][aria-labelledby]")) !== section) return;
     const sections = siblings.slice(siblings.indexOf(section)).filter((el) => el.matches(".ss-section[aria-labelledby]:not(.ss-closing)") && el.id);
     const entries = sections.map((el) => ({ id: el.id, title: (document.getElementById(el.getAttribute("aria-labelledby") ?? "")?.textContent ?? "").trim() }));
-    setIndex({ entries, sections });
+    const host = section.closest<HTMLElement>("main[data-terms]") ?? document.body;
+    setIndex({ entries, sections, host, terms: host !== document.body });
   }, [indexedPage]);
 
   // Sticky beside the prose from the first indexed heading to the end of the last indexed section.
@@ -53,6 +54,14 @@ export function PageIndex({ indexedPage }: { indexedPage: string }) {
       const grid = box.parentElement;
       if (track && grid) {
         const style = getComputedStyle(track);
+        const trackRect = track.getBoundingClientRect();
+        // The portal is viewport-fixed; give it the exact same content box as the reading grid before
+        // matching its tracks, otherwise its container's own max-width can shift the index rail.
+        grid.style.width = `${trackRect.width}px`;
+        grid.style.maxWidth = "none";
+        grid.style.marginInline = "0";
+        grid.style.position = "relative";
+        grid.style.left = `${trackRect.left}px`;
         if (/px\s+\S+px/.test(style.gridTemplateColumns)) {
           grid.style.gridTemplateColumns = style.gridTemplateColumns;
           grid.style.columnGap = style.columnGap;
@@ -82,8 +91,8 @@ export function PageIndex({ indexedPage }: { indexedPage: string }) {
     <>
       <span ref={mark} hidden />
       {index ? createPortal(
-        <div className="ss-index">
-          <div className="ss-container">
+        <div className={`ss-index${index.terms ? " ss-index-terms" : ""}`}>
+          <div className="ss-section-grid ss-container">
             <nav ref={nav} className="ss-index-nav" aria-label={INDEX_LABEL}>
               <p className="ss-index-label">{INDEX_LABEL}</p>
               <ol className="ss-index-list">

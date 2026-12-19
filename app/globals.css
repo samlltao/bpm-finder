@@ -59,5 +59,14 @@
 .checked-date { margin-block-start: 12px; }
 @media (max-width: 700px) { .price-options { grid-template-columns: minmax(0, 1fr); } .plan-table :is(th,td) { padding: 10px 6px; } .plan-table th:first-child { min-width: 10rem; } }
 
+/* The legal page's portal index shares the article's centered container and column grid. */
+@media (min-width: 64rem) {
+  .ss-index-terms { position: absolute; inset: auto; top: 0; block-size: auto; pointer-events: none; }
+  .ss-index-terms > .ss-container { inline-size: min(100% - 2 * var(--ss-gutter), var(--ss-feature)); margin-inline: auto; display: grid; grid-template-columns: minmax(0, var(--ss-measure)) minmax(16rem, 1fr); column-gap: var(--space-l-xl); }
+  .ss-index-terms .ss-index-nav { grid-column: 2; position: sticky; top: var(--ss-sticky-top, 96px); max-inline-size: 18rem; }
+  .ss-index-terms .ss-index-nav { transform: none !important; }
+}
+@media (max-width: 63.999rem) { .ss-index-terms { display: none; } }
+
 .home-close .button, #close .button { margin-top: 16px; }
 #close .tool-hint { margin-top: 8px; }
