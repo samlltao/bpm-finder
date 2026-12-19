@@ -6,7 +6,7 @@ import type { NativeRouteProps } from './registry';
 export default function TermsPage({ content, config, route }: NativeRouteProps) {
   return <>
     <SiteHeader config={config} currentPath={route.path} />
-    <main id="main"><Container>
+    <main id="main" data-terms><Container>
       <header className="page-intro"><h1>{content.h1}</h1><p>{renderCopy(content.heroText)}</p></header>
       <article className="page-content">
         {content.sections.map(section => <Section id={section.id} title={section.title} className="copy-section" key={section.id}>
