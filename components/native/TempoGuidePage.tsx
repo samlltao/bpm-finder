@@ -33,24 +33,18 @@ export default function TempoGuidePage({ content, config, route }: NativeRoutePr
               <p>{renderCopy(item.body)}</p>
             </div>)}
           </section>;
-          const anchorAlias = isCompareGuide
-            ? section.id === 'confirm-and-record-the-results'
-              ? 'compare-the-readings'
-              : section.id === 'treat-bpm-as-an-estimate'
-                ? 'check-half-time-double-time'
-                : undefined
-            : undefined;
+          const anchorAlias = section.id === 'confirm-and-record-the-results' ? 'compare-the-readings' : undefined;
           const bodyParagraphs = String(section.body ?? '').split(/\n\n+/).filter(Boolean);
           return <Fragment key={section.id}>
             {anchorAlias && <span id={anchorAlias} aria-hidden="true" />}
             <Section id={section.id} title={section.title} className="copy-section">
               {bodyParagraphs.map((paragraph, index) => <p key={`${section.id}-body-${index}`}>{renderCopy(paragraph)}</p>)}
-              {isCompareGuide && section.id === 'confirm-and-record-the-results' && <figure className="tempo-compare-figure" aria-labelledby="tempo-compare-caption">
+              {section.id === 'listen-to-the-transition' && <figure className="tempo-compare-figure" aria-labelledby="tempo-compare-caption">
                 <div className="tempo-compare-bars" role="img" aria-label="Two beat timelines: the outgoing track has evenly spaced beats; the incoming track's beats fall progressively later, showing drift.">
                   <div><strong>Outgoing</strong><span>●────●────●────●────●</span></div>
-                  <div><strong>Incoming</strong><span>●─────●──────●───────●</span></div>
+                  <div><strong>Incoming</strong><span>●─────●─────●─────●─────●</span></div>
                 </div>
-                <figcaption id="tempo-compare-caption">Compare the beat spacing across several bars: growing separation means the selected tempo relationship is drifting.</figcaption>
+                <figcaption id="tempo-compare-caption">The first beats line up, but each incoming beat lands a little later than the matching outgoing beat.</figcaption>
               </figure>}
               {section.items?.flatMap(item => [
                 <h3 key={item.title}>{item.title}</h3>,
