@@ -1,4 +1,4 @@
-import { Container } from '../Layout';
+import { Container, Section } from '../Layout';
 import { SiteHeader, SiteFooter } from '../site/SiteChrome';
 import { renderCopy } from '@/lib/copy-render';
 import type { NativeRouteProps } from './registry';
@@ -9,10 +9,9 @@ export default function TermsPage({ content, config, route }: NativeRouteProps) 
     <main id="main"><Container>
       <header className="page-intro"><h1>{content.h1}</h1><p>{renderCopy(content.heroText)}</p></header>
       <article className="page-content">
-        {content.sections.map(section => <section id={section.id} className="copy-section" key={section.id}>
-          <h2>{section.title}</h2>
+        {content.sections.map(section => <Section id={section.id} title={section.title} className="copy-section" key={section.id}>
           <p>{renderCopy(section.body)}</p>
-        </section>)}
+        </Section>)}
       </article>
     </Container></main>
     <SiteFooter config={config} />

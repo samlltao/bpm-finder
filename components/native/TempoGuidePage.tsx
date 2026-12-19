@@ -35,17 +35,17 @@ export default function TempoGuidePage({ content, config, route }: NativeRoutePr
           </section>;
           const anchorAlias = section.id === 'confirm-and-record-the-results' ? 'compare-the-readings' : undefined;
           const bodyParagraphs = String(section.body ?? '').split(/\n\n+/).filter(Boolean);
-          return <Fragment key={section.id}>
-            {anchorAlias && <span id={anchorAlias} aria-hidden="true" />}
-            <Section id={section.id} title={section.title} className="copy-section">
-              {bodyParagraphs.map((paragraph, index) => <p key={`${section.id}-body-${index}`}>{renderCopy(paragraph)}</p>)}
-              {section.id === 'listen-to-the-transition' && <figure className="tempo-compare-figure" aria-labelledby="tempo-compare-caption">
+          const aside = section.id === 'listen-to-the-transition' && <figure className="tempo-compare-figure" aria-labelledby="tempo-compare-caption">
                 <div className="tempo-compare-bars" role="img" aria-label="Two beat timelines: the outgoing track has evenly spaced beats; the incoming track's beats fall progressively later, showing drift.">
                   <div><strong>Outgoing</strong><span>●────●────●────●────●</span></div>
                   <div><strong>Incoming</strong><span>●─────●─────●─────●─────●</span></div>
                 </div>
                 <figcaption id="tempo-compare-caption">The first beats line up, but each incoming beat lands a little later than the matching outgoing beat.</figcaption>
-              </figure>}
+              </figure>;
+          return <Fragment key={section.id}>
+            {anchorAlias && <span id={anchorAlias} aria-hidden="true" />}
+            <Section id={section.id} title={section.title} className="copy-section" aside={aside || undefined}>
+              {bodyParagraphs.map((paragraph, index) => <p key={`${section.id}-body-${index}`}>{renderCopy(paragraph)}</p>)}
               {section.items?.flatMap(item => [
                 <h3 key={item.title}>{item.title}</h3>,
                 ...String(item.body ?? '').split(/\n\n+/).filter(Boolean).map((paragraph, index) => <p key={`${item.title}-body-${index}`}>{renderCopy(paragraph)}</p>),

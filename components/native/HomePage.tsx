@@ -14,9 +14,9 @@ const countingMedia = [
   { src: '/images/drummer-cue.jpg', alt: 'A drummer holding a stick above the drumhead' },
 ];
 
-function CountingMedia() {
+function CountingMedia({ path }: { path: string }) {
   return <div className="counting-media">
-    {countingMedia.map(({ src, alt }) => {
+    {countingMedia.filter(({ src }) => src === path).map(({ src, alt }) => {
       const image = imageDerivatives(src);
       return <picture key={src}>
         {image?.sources.map(source => <source key={source.type} {...source} sizes="(min-width: 701px) 280px, 46vw" />)}
@@ -41,9 +41,12 @@ function GuideFigure({ src, alt }: { src: string; alt: string }) {
 export default function HomePage({ content, config, route }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
   const review = content.reviewedAt;
-  const faq = (content.faq?.length ?? 0) > 0 && (
-        <Section id="faq" title={t.homeQuestions} className="copy-section">
-          {(content.faq ?? []).map(item => <article key={item.question}><h3>{item.question}</h3><p>{renderCopy(item.answer)}</p></article>)}
+  const questions = content.faq ?? [];
+  const faq = questions.length > 0 && (
+        <Section id="faq" title={t.homeQuestions} className="copy-section" aside={questions.length > 3 ? <div className="ss-flow">
+          {questions.slice(3).map(item => <article key={item.question}><h3>{item.question}</h3><p>{renderCopy(item.answer)}</p></article>)}
+        </div> : undefined}>
+          {questions.slice(0, 3).map(item => <article key={item.question}><h3>{item.question}</h3><p>{renderCopy(item.answer)}</p></article>)}
         </Section>
   );
   return <>
@@ -55,17 +58,23 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
           <TrackTool upgradesAvailable={siteConfig.publicSalesAllowed === true} t={t} />
           <p>{renderCopy(content.heroText ?? '')}</p>
         </section>
+        <CountingMedia path="/images/booth-mix.jpg" />
       </Container>
       <>
         {content.sections.map((section, index) => {
+          const mediaPath = ({ 'how-it-works': '/images/home-studio.jpg', limits: '/images/drummer-cue.jpg', close: '/images/set-notes.jpg' } as Record<string, string | undefined>)[section.id];
           const closing = index === content.sections.length - 1 && section.id === 'close';
           return <div key={section.id} className={section.id === 'how-it-works' ? undefined : 'below'}>
           {closing && faq}
-          <Section id={section.id} title={section.title} className="copy-section" aside={section.id === 'how-it-works' ? <GuideFigure src="/images/beat-count.png" alt="Over the same passage, Half-time marks two beats, Original-time marks four, and Double-time marks eight." /> : section.id === 'limits' ? <GuideFigure src="/images/tempo-drift.png" alt="Across the planned overlap, beat marks are closer together in the second passage than in the first, indicating a faster tempo." /> : undefined}>
+          <Section id={section.id} title={section.title} className="copy-section" aside={mediaPath || section.id === 'half-time' || section.id === 'different-section' ? <>
+            {section.id === 'half-time' && <GuideFigure src="/images/beat-count.png" alt="Over the same passage, Half-time marks two beats, Original-time marks four, and Double-time marks eight." />}
+            {section.id === 'different-section' && <GuideFigure src="/images/tempo-drift.png" alt="Across the planned overlap, beat marks are closer together in the second passage than in the first, indicating a faster tempo." />}
+            {mediaPath && <CountingMedia path={mediaPath} />}
+          </> : undefined}>
             <p>{renderCopy(section.body)}</p>
-            {section.steps?.map((step, stepIndex) => <article key={step.title}>
+            {section.steps?.map((step) => <article key={step.title}>
               <h3>{step.title}</h3><p>{renderCopy(step.body)}</p>
-              {section.id === 'how-it-works' && stepIndex === 0 && <CountingMedia />}
+
             </article>)}
             {section.items?.map(item => <article key={item.title}><h3>{item.title}</h3><p>{renderCopy(item.body)}</p>{item.title === 'Sparse openings' && (section.items?.length ?? 0) > 0 && <div className="pulse-pattern" role="img" aria-label="Isolated opening hits followed by an even repeating pulse"><span /><span /><span /></div>}</article>)}
             {closing && <>
