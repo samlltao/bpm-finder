@@ -23,9 +23,9 @@ export default function TempoGuidePage({ content, config, route }: NativeRoutePr
       </header>
     </Container>
     <ArticleFrame>
-      <article className={isCompareGuide ? undefined : "page-content"}>
+      <article className={isCompareGuide ? "compact-prose" : "page-content"}>
         {content.sections.map(section => {
-          if (!isCompareGuide) return <section key={section.id} id={section.id} className="copy-section">
+          if (!isCompareGuide) return <section key={section.id} id={section.id} className={isDrumLoopGuide ? "copy-section compact-prose" : "copy-section"}>
             <h2 id={`${section.id}-title`}>{section.title}</h2>
             <p>{renderCopy(section.body)}</p>
             {section.items?.map(item => <div key={item.title}>

@@ -64,8 +64,9 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
         {content.sections.map((section, index) => {
           const mediaPath = ({ 'how-it-works': '/images/home-studio.jpg', limits: '/images/drummer-cue.jpg', close: '/images/set-notes.jpg' } as Record<string, string | undefined>)[section.id];
           const closing = index === content.sections.length - 1 && section.id === 'close';
-          return <div key={section.id} className={section.id === 'how-it-works' ? undefined : 'below'}>
+          return <div key={section.id} className={['how-it-works', 'half-time', 'different-section', 'limits', 'close'].includes(section.id) ? undefined : 'below'}>
           {closing && faq}
+          <div className={closing ? 'below' : undefined}>
           <Section id={section.id} title={section.title} className="copy-section" aside={mediaPath || section.id === 'half-time' || section.id === 'different-section' ? <>
             {section.id === 'half-time' && <GuideFigure src="/images/beat-count.png" alt="Over the same passage, Half-time marks two beats, Original-time marks four, and Double-time marks eight." />}
             {section.id === 'different-section' && <GuideFigure src="/images/tempo-drift.png" alt="Across the planned overlap, beat marks are closer together in the second passage than in the first, indicating a faster tempo." />}
@@ -81,9 +82,9 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
               {review && <p className="tool-hint">{t.homeReviewed} <time dateTime={review}>{new Intl.DateTimeFormat(config.language, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(review))}</time></p>}
               <a className="button secondary" href="#tool">{t.homeReturn}</a>
             </>}
-          </Section></div>;
+          </Section></div></div>;
         })}
-        {content.sections.at(-1)?.id !== 'close' && <div className="below">{faq}</div>}
+        {content.sections.at(-1)?.id !== 'close' && faq}
       </>
     </main>
     <SiteFooter config={config} />
