@@ -48,7 +48,7 @@
       "body": "For a second estimate, use the [homepage BPM Finder](/) to analyze the same audio file and compare its reading with your hand calculation. The [Music Theory Online reference to simple meter](https://viva.pressbooks.pub/openmusictheory/chapter/simple-meter/) explains why subdivisions can fall between the main pulse.",
       "items": [
         {
-          "title": "Match the main pulse",
+          "title": "Verify the tempo using complete drum loops",
           "body": "Use the same complete-loop boundaries to check the tool reading: four complete four-beat loops contain 16 main beats and take 8.0 seconds, so 16 × 60 ÷ 8.0 = 120 BPM. Compare the tool’s estimate with 120 BPM using that full-loop beat count and duration. If the reading is about 60 BPM (half) or 240 BPM (double), first recheck the complete-loop boundaries, the number of main beats counted, and whether a half-time or double-time interpretation caused the difference."
         },
         {
