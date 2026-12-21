@@ -30,7 +30,7 @@
     {
       "id": "align-repeated-downbeats",
       "title": "Check that repeated sections start on aligned downbeats",
-      "body": "Listen across several repeats and check whether each section’s downbeat lands at the same point against your count. A pickup before beat one can sound like an early start, so follow the recurring pattern rather than the first isolated hit. Stable downbeat alignment suggests a consistent loop; a growing offset may indicate drum loop bpm changes or a boundary that was marked incorrectly."
+      "body": "Listen across several repeats and check whether each section’s downbeat lands at the same point against your count. A pickup before beat one can sound like an early start, so follow the recurring pattern rather than the first isolated hit. Stable downbeat alignment suggests a consistent loop; a growing offset may indicate tempo changes in the drum loop or a boundary that was marked incorrectly."
     },
     {
       "id": "compare-equal-length-segments",

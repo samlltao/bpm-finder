@@ -811,6 +811,7 @@
     }
   ],
   "footerNote": "BPM Finder is an independent site run by its owner and is not affiliated with any music services mentioned.",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -818,6 +819,5 @@
       "google_sign_in",
       "payment_platform"
     ]
-  },
-  "attribution": false
+  }
 }
