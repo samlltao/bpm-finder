@@ -45,7 +45,7 @@
     {
       "id": "different-section",
       "title": "Check a different section",
-      "body": "A tempo estimate describes the selected passage, not a beat grid for the whole song. A live drummer can speed up slightly between a verse and a chorus; an edit can change tempo at a cut. To check for drift, analyze a passage at the beginning of the planned overlap, then change the start time and analyze a passage closer to its end. If the two counts differ, listen to each passage before deciding whether one tempo will work for the transition. Use the tempo finder on each passage you plan to mix.",
+      "body": "A tempo estimate describes the selected passage, not a beat grid for the whole song. A live drummer can speed up slightly between a verse and a chorus; an edit can change tempo at a cut. To check for drift, analyze a passage at the beginning of the planned overlap, then change the start time and analyze a passage closer to its end. If the two counts differ, listen to each passage before deciding whether one tempo will work for the transition. Use the tempo finder on each passage you plan to mix. For a worked transition example, see [how to compare bpm of two songs](/how-to-compare-bpm-of-two-songs/).",
       "steps": [
         {
           "title": "Start where you’ll mix",
