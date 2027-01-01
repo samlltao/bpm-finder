@@ -17,6 +17,7 @@
 
 /** Every string the site's code uses, in the primary language. */
 const primary = {
+  toolExampleReading: "Example reading",
   toolExample: "Load example track (5 MB)",
   toolExampleLoading: "Loading example track…",
   toolExampleError: "Couldn’t load the example. Try again or choose your own audio.",
