@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import siteConfig from '../../lib/site-config.json';
 import type { NativeRouteProps } from './registry';
 import { SiteHeader, SiteFooter } from '../site/SiteChrome';
@@ -42,13 +43,13 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
   const review = content.reviewedAt;
   const questions = content.faq ?? [];
-  const faq = questions.length > 0 && (
-        <Section id="faq" title={t.homeQuestions} className="copy-section" aside={questions.length > 3 ? <div className="ss-flow">
-          {questions.slice(3).map(item => <article key={item.question}><h3>{item.question}</h3><p>{renderCopy(item.answer)}</p></article>)}
-        </div> : undefined}>
-          {questions.slice(0, 3).map(item => <article key={item.question}><h3>{item.question}</h3><p>{renderCopy(item.answer)}</p></article>)}
-        </Section>
-  );
+  const faq = questions.length > 0 && <div><div>
+    <Section id="faq" title={t.homeQuestions} className="copy-section" aside={questions.length > 3 ? <div className="ss-flow">
+      {questions.slice(3).map(item => <article key={item.question}><h3>{item.question}</h3><p>{renderCopy(item.answer)}</p></article>)}
+    </div> : undefined}>
+      {questions.slice(0, 3).map(item => <article key={item.question}><h3>{item.question}</h3><p>{renderCopy(item.answer)}</p></article>)}
+    </Section>
+  </div></div>;
   return <>
     <SiteHeader config={config} currentPath={route.path} />
     <main id="main">
@@ -64,8 +65,9 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
         {content.sections.map((section, index) => {
           const mediaPath = ({ 'how-it-works': '/images/home-studio.jpg', limits: '/images/drummer-cue.jpg', close: '/images/set-notes.jpg' } as Record<string, string | undefined>)[section.id];
           const closing = index === content.sections.length - 1 && section.id === 'close';
-          return <div key={section.id} className={['how-it-works', 'half-time', 'different-section', 'limits', 'close'].includes(section.id) ? undefined : 'below'}>
+          return <Fragment key={section.id}>
           {closing && faq}
+          <div className={['how-it-works', 'half-time', 'different-section', 'limits', 'close'].includes(section.id) ? undefined : 'below'}>
           <div className={closing ? 'below' : undefined}>
           <Section id={section.id} title={section.title} className="copy-section" aside={mediaPath || section.id === 'half-time' || section.id === 'different-section' ? <>
             {section.id === 'half-time' && <GuideFigure src="/images/beat-count.png" alt="Over the same passage, Half-time marks two beats, Original-time marks four, and Double-time marks eight." />}
@@ -82,7 +84,7 @@ export default function HomePage({ content, config, route }: NativeRouteProps) {
               {review && <p className="tool-hint">{t.homeReviewed} <time dateTime={review}>{new Intl.DateTimeFormat(config.language, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(review))}</time></p>}
               <a className="button secondary" href="#tool">{t.homeReturn}</a>
             </>}
-          </Section></div></div>;
+          </Section></div></div></Fragment>;
         })}
         {content.sections.at(-1)?.id !== 'close' && faq}
       </>

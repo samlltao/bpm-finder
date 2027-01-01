@@ -229,7 +229,8 @@ export function TrackTool({ t, upgradesAvailable = false }: { t: UiStrings; upgr
     catch { setNotice(t.toolCopyManually); }
   }
 
-  return <form id="tool" className="instrument" data-capability="local-track-reading" data-operation="tool-spec" data-state={state === 'done' ? 'success' : state} onSubmit={event => { event.preventDefault(); void run(); }} noValidate>
+  return <>
+  <form id="tool" className="instrument" data-capability="local-track-reading" data-operation="tool-spec" data-state={state === 'done' ? 'success' : state} onSubmit={event => { event.preventDefault(); void run(); }} noValidate>
     <div className={`upload-bay${dragging ? ' drag-over' : ''}`} onDragOver={event => { event.preventDefault(); setDragging(true); }} onDragLeave={() => setDragging(false)} onDrop={event => { event.preventDefault(); setDragging(false); if (event.dataTransfer.files[0]) { if (picker.current) picker.current.value = ''; chooseFiles(event.dataTransfer.files); } }}>
       <label htmlFor="audio-file">{t.toolChoose}</label>
       <input id="audio-file" name="audio-file" type="file" multiple ref={picker} accept="audio/*,.wav,.mp3,.m4a,.flac,.ogg" data-tool-input="audio-file" onChange={event => { chooseFiles(event.currentTarget.files); event.currentTarget.value = ''; }} />
@@ -243,11 +244,6 @@ export function TrackTool({ t, upgradesAvailable = false }: { t: UiStrings; upgr
     {error === t.toolRangeError && <p role="alert" data-tool-error>{error}</p>}
     <p className="tool-hint">{t.toolLocal}</p>
     {limitReason === 'single_file_batch_limit' && <LimitNotice reason={limitReason} upgradesAvailable={upgradesAvailable} />}
-    <div className="track-example">
-      <button type="button" className="example-link" data-shipsite-example disabled={exampleLoading || busy} aria-busy={exampleLoading} onClick={() => void loadExample()}>{exampleLoading ? t.toolExampleLoading : t.toolExample}</button>
-      <small data-shipsite-example-credit><a href="https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400011">{t.toolExampleCredit}</a> <a href="https://creativecommons.org/licenses/by/4.0/">{t.toolExampleLicense}</a></small>
-      {exampleError && <p role="alert">{t.toolExampleError}</p>}
-    </div>
     {busy && <div className="tool-progress"><p role="status">{progress < 20 ? t.toolDecoding : t.toolEstimating}</p><progress aria-label={t.toolWorking} max={100} value={progress} /></div>}
     {result && <section className="track-result" ref={resultElement} data-tool-result data-tool-output>
       <div className="result-numbers"><strong>{tempo}</strong><span>{key}</span><span>{range}</span></div>
@@ -269,5 +265,12 @@ export function TrackTool({ t, upgradesAvailable = false }: { t: UiStrings; upgr
       </>}
       {notice && <p role="status">{notice}</p>}
     </section>}
-  </form>;
+  </form>
+    <aside className="track-example" aria-labelledby="example-reading">
+      <p id="example-reading"><strong>{t.toolExampleReading}:</strong> 144 BPM · C {t.toolMajor} · 0:00–0:30</p>
+      <button type="button" className="example-link" data-shipsite-example disabled={exampleLoading || busy} aria-busy={exampleLoading} onClick={() => void loadExample()}>{exampleLoading ? t.toolExampleLoading : t.toolExample}</button>
+      <small data-shipsite-example-credit><a href="https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400011">{t.toolExampleCredit}</a> <a href="https://creativecommons.org/licenses/by/4.0/">{t.toolExampleLicense}</a></small>
+      {exampleError && <p role="alert">{t.toolExampleError}</p>}
+    </aside>
+  </>;
 }
