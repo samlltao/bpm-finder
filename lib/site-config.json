@@ -174,6 +174,15 @@
       "navLabel": "Compare Song BPM",
       "lastModified": "2026-12-13",
       "canonical": "/how-to-compare-bpm-of-two-songs/"
+    },
+    {
+      "path": "/new-page/",
+      "contentKey": "new-page",
+      "role": "guide",
+      "title": "How to Check BPM Changes in a Song | BPM Finder",
+      "description": "Compare two BPM readings from the same song, check the main beat by ear, and narrow down where the tempo may change.",
+      "index": true,
+      "canonical": "/new-page/"
     }
   ],
   "nav": [
@@ -784,6 +793,10 @@
         {
           "label": "Compare Song BPM",
           "href": "/how-to-compare-bpm-of-two-songs/"
+        },
+        {
+          "label": "Check BPM Changes in a Song",
+          "href": "/new-page/"
         }
       ]
     },

@@ -15,7 +15,7 @@
     {
       "id": "read-and-verify-comparison-method",
       "title": "Choose the outgoing and incoming sections",
-      "body": "Mark where the first song will play under the transition and where the second will enter. Start each measurement at the cue you intend to use. If the cue is silent or the beat drops out, measure the nearest steady passage that will actually overlap. For a repeating drum pattern, see [finding the BPM of a drum loop](/how-to-find-the-bpm-of-a-drum-loop/)."
+      "body": "Mark where the first song will play under the transition and where the second will enter. Start each measurement at the cue you intend to use. If the cue is silent or the beat drops out, measure the nearest steady passage that will actually overlap. For a repeating drum pattern, see [finding the BPM of a drum loop](/how-to-find-the-bpm-of-a-drum-loop/). If you’re checking two passages from the same recording instead, see [how to check BPM changes in a song](/new-page/)."
     },
     {
       "id": "analyze-both-sections",
