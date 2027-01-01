@@ -1,7 +1,7 @@
 import { Fragment } from 'react';
 import { renderCopy } from '@/lib/copy-render';
 import { Container, Section } from '../Layout';
-import { SiteHeader, SiteFooter } from '../site/SiteChrome';
+import { SiteHeader, SiteFooter } from '../site/PageChrome';
 import type { NativeRouteProps } from './registry';
 
 export default function TempoGuidePage({ content, config, route }: NativeRouteProps) {

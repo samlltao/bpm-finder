@@ -1,7 +1,7 @@
 import { renderCopy } from '@/lib/copy-render';
 import { uiStringsFor } from '@/lib/ui-strings';
 import type { NativeRouteProps } from './registry';
-import { SiteHeader, SiteFooter } from '../site/SiteChrome';
+import { SiteHeader, SiteFooter } from '../site/PageChrome';
 import { ContactForm } from './ContactForm';
 
 export default function ContactPage({ content, config, route }: NativeRouteProps) {
