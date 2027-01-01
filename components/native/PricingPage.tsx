@@ -1,6 +1,6 @@
 import { renderCopy } from '@/lib/copy-render';
 import type { NativeRouteProps } from './registry';
-import { SiteHeader, SiteFooter } from '../site/SiteChrome';
+import { SiteHeader, SiteFooter } from '../site/PageChrome';
 import { Container } from '../Layout';
 
 export default function PricingPage({route, content, config}: NativeRouteProps) {

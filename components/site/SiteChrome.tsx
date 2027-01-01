@@ -5,10 +5,11 @@ import { usePathname } from 'next/navigation';
 import type { SiteConfig } from '@/lib/site-config';
 import { uiStringsFor } from '@/lib/ui-strings';
 
-type ChromeProps = { config: SiteConfig };
+export type HeaderConfig = Pick<SiteConfig, 'language' | 'brandLogo' | 'brandName' | 'nav'>;
+export type FooterConfig = Pick<SiteConfig, 'language' | 'brandName' | 'footerGroups' | 'footerNote'>;
 const normalized = (path: string) => path.replace(/\/+$/, '') || '/';
 
-export function SiteHeader({ config, currentPath }: ChromeProps & { currentPath?: string }) {
+export function SiteHeader({ config, currentPath }: { config: HeaderConfig; currentPath?: string }) {
   const pathname = usePathname();
   const active = normalized(currentPath ?? pathname ?? '/');
   const t = uiStringsFor(config.language);
@@ -34,7 +35,7 @@ export function SiteHeader({ config, currentPath }: ChromeProps & { currentPath?
   );
 }
 
-export function SiteFooter({ config }: ChromeProps) {
+export function SiteFooter({ config }: { config: FooterConfig }) {
   const t = uiStringsFor(config.language);
   return (
     <footer className="site-footer">

@@ -1,5 +1,5 @@
 import { Container, Section } from '../Layout';
-import { SiteHeader, SiteFooter } from '../site/SiteChrome';
+import { SiteHeader, SiteFooter } from '../site/PageChrome';
 import { renderCopy } from '@/lib/copy-render';
 import type { NativeRouteProps } from './registry';
 

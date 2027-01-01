@@ -1,7 +1,7 @@
 import { Fragment } from 'react';
 import siteConfig from '../../lib/site-config.json';
 import type { NativeRouteProps } from './registry';
-import { SiteHeader, SiteFooter } from '../site/SiteChrome';
+import { SiteHeader, SiteFooter } from '../site/PageChrome';
 import { Container, Section } from '../Layout';
 import { TrackTool } from './TrackTool';
 import { renderCopy } from '../../lib/copy-render';
