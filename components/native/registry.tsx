@@ -29,5 +29,6 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/terms/": TermsPage,
   "/how-to-find-the-bpm-of-a-drum-loop/": TempoGuidePage,
   "/how-to-compare-bpm-of-two-songs/": TempoGuidePage,
+  "/new-page/": TempoGuidePage,
 };
 
